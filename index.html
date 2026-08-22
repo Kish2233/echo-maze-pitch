@@ -94,6 +94,15 @@
     background-size:34px 34px;-webkit-mask-image:radial-gradient(circle at 50% 40%,#000,transparent 78%);
     mask-image:radial-gradient(circle at 50% 40%,#000,transparent 78%)}
 
+  /* real embedded media (hero clip + screenshots) */
+  .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#040709;display:block}
+  .hero-poster-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+  .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  @media (prefers-reduced-motion:reduce){
+    .hero-video{display:none}
+    .hero-poster-fallback{display:block}
+  }
+
   /* ---------- sections ---------- */
   section{padding:clamp(50px,8vw,96px) 0}
   section.tight{padding:clamp(34px,5vw,60px) 0}
@@ -228,21 +237,22 @@
     </div>
 
     <!-- ============================================================
-         HERO GAMEPLAY CLIP — DROP-IN PLACEHOLDER (16:9)
-         Swap the placeholder <div> below for the real looping clip:
-         <video autoplay muted loop playsinline poster="hero-poster.jpg"
-                style="width:100%;height:100%;object-fit:cover">
-           <source src="echo-maze-hero.webm" type="video/webm">
-           <source src="echo-maze-hero.mp4" type="video/mp4">
-         </video>
-         (or a GIF: <img src="echo-maze-hero.gif" alt="A ping reveals a corridor and an enemy in Echo Maze">)
+         HERO GAMEPLAY CLIP — DROP-IN SWAP POINT (16:9)
+         Real captured gameplay is embedded below (assets/echo-maze-loop.webm).
+         To swap in a polished hero later, replace the <source> (and the
+         <img> poster) — keep this figure/markers so the layout is preserved:
+           <source src="assets/echo-maze-loop.webm" type="video/webm">
+           poster="assets/hero-poster.png"
+         The <img> fallback shows for prefers-reduced-motion / no-webm.
          ============================================================ -->
     <figure class="media-frame ratio-16-9" style="margin-top:44px">
-      <div class="grid-bg" aria-hidden="true"></div>
-      <div class="placeholder">
-        <span class="tag">Gameplay clip drops in here · 16:9</span>
-        <span class="hint">The human's real looping ping clip goes here — a corridor and an enemy revealed mid-pulse.</span>
-      </div>
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata"
+             poster="assets/hero-poster.png"
+             aria-label="Echo Maze gameplay: a ping reveals a corridor and an enemy, a Freeze power-up stuns it, and the player slips past into the dark.">
+        <source src="assets/echo-maze-loop.webm" type="video/webm">
+      </video>
+      <img class="hero-poster-fallback" src="assets/hero-poster.png" width="640" height="480"
+           alt="Echo Maze: a sonar ping lights up a corridor and an enemy in the dark.">
       <div class="scanlines" aria-hidden="true"></div>
     </figure>
   </div>
@@ -337,7 +347,7 @@
         </svg>
         <span class="num mono"></span>
         <h3>Survive</h3>
-        <p>Some things only appear when you ping. Every pulse is a risk.</p>
+        <p>Enemies show only when you ping. Stay close and your Exposure fills — break away, Freeze or Cloak them to escape.</p>
       </div>
     </div>
   </div>
@@ -359,7 +369,7 @@
       </div>
       <div class="feature">
         <svg class="ficon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 12 l18 34 H14 z" fill="none" stroke="#ff5a7a" stroke-width="2"/><circle cx="32" cy="40" r="2.5" fill="#ff5a7a"/><circle cx="20" cy="30" r="2" fill="#3fe0d0"/><circle cx="44" cy="30" r="2" fill="#3fe0d0"/></svg>
-        <div><h3>Escalating tension</h3><p>Later levels add enemies invisible until pinged — so every pulse is a risk/reward call.</p></div>
+        <div><h3>Escalating tension</h3><p>Ten levels of hunters invisible until pinged. They lock on, chase by sound, and lose you in the dark — Freeze &amp; Cloak pickups tip the odds back.</p></div>
       </div>
       <div class="feature">
         <svg class="ficon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="16" fill="none" stroke="#16202c" stroke-width="2"/><circle cx="32" cy="32" r="6" fill="#3fe0d0"/><path d="M32 8 V16" stroke="#4aa8ff" stroke-width="3" stroke-linecap="round"/></svg>
@@ -383,25 +393,24 @@
       <h2 id="shots-title">Moments from the dark.</h2>
     </div>
     <!-- ============================================================
-         SCREENSHOTS — DROP-IN PLACEHOLDERS (4:3 each)
-         Replace each placeholder <div> with a real still:
-         <img src="shot-1.jpg" alt="The dark maze before a ping"
-              style="width:100%;height:100%;object-fit:cover">
+         SCREENSHOTS — DROP-IN SWAP POINTS (4:3 each)
+         Real captured stills embedded below (assets/shot-*.png).
+         To swap, replace each <img src> — keep the figure/markers.
          ============================================================ -->
     <div class="shots">
       <figure class="shot ratio-4-3">
-        <div class="grid-bg" aria-hidden="true"></div>
-        <div class="placeholder"><span class="tag">Screenshot 1 · 4:3</span><span class="hint">The dark maze — before the ping.</span></div>
+        <img src="assets/shot-dark.png" width="1280" height="960" loading="lazy" decoding="async"
+             alt="The Echo Maze grid gone almost fully dark, only the player glyph glowing, moments after a ping has faded.">
         <div class="scanlines" aria-hidden="true"></div>
       </figure>
       <figure class="shot ratio-4-3">
-        <div class="grid-bg" aria-hidden="true"></div>
-        <div class="placeholder"><span class="tag">Screenshot 2 · 4:3</span><span class="hint">A ping flash mid-reveal.</span></div>
+        <img src="assets/shot-ping.png" width="1280" height="960" loading="lazy" decoding="async"
+             alt="A sonar ping expanding mid-reveal, lighting up corridor walls around the player in cyan.">
         <div class="scanlines" aria-hidden="true"></div>
       </figure>
       <figure class="shot ratio-4-3">
-        <div class="grid-bg" aria-hidden="true"></div>
-        <div class="placeholder"><span class="tag">Screenshot 3 · 4:3</span><span class="hint">An enemy encounter.</span></div>
+        <img src="assets/shot-enemy.png" width="1280" height="960" loading="lazy" decoding="async"
+             alt="A ping revealing a red enemy right next to the player in a narrow corridor.">
         <div class="scanlines" aria-hidden="true"></div>
       </figure>
     </div>
@@ -432,7 +441,7 @@
           aria-label="Echo Maze prototype. Press space or the on-screen ping button to reveal the maze walls, then use arrow keys or WASD to move to the exit while avoiding enemies."></canvas>
         <div class="game-overlay" id="overlay" role="dialog" aria-labelledby="ov-title">
           <h3 id="ov-title">Echo Maze</h3>
-          <p id="ov-text">Find the exit in the dark. <span class="kbd">Space</span> pings. <span class="kbd">↑↓←→</span> / <span class="kbd">WASD</span> move.</p>
+          <p id="ov-text">Find the exit in the dark across 10 levels. <span class="kbd">Space</span> pings. <span class="kbd">↑↓←→</span> / <span class="kbd">WASD</span> move. Grab <b>Freeze</b> &amp; <b>Cloak</b> to shake the hunters — don't let your Exposure meter fill.</p>
           <button class="btn btn-primary" id="startBtn">▶ Start</button>
         </div>
       </div>
@@ -442,6 +451,7 @@
       <span><span class="kbd">Space</span> ping</span>
       <span><span class="kbd">↑ ↓ ← →</span> / <span class="kbd">WASD</span> move</span>
       <span><span class="kbd">R</span> restart</span>
+      <span>Pick-ups: <span class="kbd">Freeze</span> · <span class="kbd">Cloak</span></span>
     </div>
 
     <div class="touch" id="touch" role="group" aria-label="Touch controls">
@@ -484,10 +494,14 @@
 (function(){
   "use strict";
   // ============================================================
-  // ECHO MAZE — self-contained playable prototype
-  // Top-down maze, played in the dark. A ping reveals nearby walls,
-  // the exit, and enemies (enemies visible ONLY during a ping), then fades.
-  // No external calls. Hand-written. ~self-contained.
+  // ECHO MAZE — self-contained playable prototype (v2)
+  // Top-down maze played in the dark. A ping reveals nearby walls,
+  // the exit, enemies, and power-ups (all visible ONLY during a ping),
+  // then fades. Ten levels. Enemies are ESCAPABLE: they patrol until a
+  // ping locks them, pursue by sound, and lose you in the dark. Getting
+  // caught is NOT instant — an EXPOSURE meter fills while a hunter is on
+  // you and decays when you break away; it filling all the way = consumed.
+  // FREEZE and CLOAK pickups tip the odds. No external calls. Hand-written.
   // ============================================================
   var canvas = document.getElementById('game');
   var ctx = canvas.getContext('2d');
@@ -500,18 +514,33 @@
   var lvlLabel = document.getElementById('lvlLabel');
 
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   var W = canvas.width, H = canvas.height;
 
-  // ---------- Level definitions ----------
+  // ---------- tuning ----------
+  var LOCK_MS   = 3200;    // a lock lasts this long without being refreshed
+  var DETECT    = 3;       // ping within this many cells (Manhattan) locks a hunter
+  var STUN_MS   = 3500;    // Freeze duration
+  var CLOAK_MS  = 4200;    // Cloak duration
+  var EXPO_UP   = 100/1500;// exposure gained per ms while a hunter is on you (full ~1.5s)
+  var EXPO_DOWN = 100/1050;// exposure lost per ms when clear (empties faster -> escape reliable)
+  var MOVE_CD   = 110;     // ms between player steps
+
+  // ---------- Levels: 10, difficulty ramp ----------
+  // bigger/denser mazes, more + faster hunters, power-ups scarcer up the ladder
   var LEVELS = [
-    { cols:9,  rows:7,  seed:1337, enemies:0 },
-    { cols:11, rows:9,  seed:90210, enemies:2 }
+    { cols:8,  rows:6,  seed:1337,  enemies:1, espeed:760, braid:0.00, pu:['stun'] },
+    { cols:9,  rows:7,  seed:90210, enemies:1, espeed:720, braid:0.05, pu:['stun','cloak'] },
+    { cols:10, rows:8,  seed:4242,  enemies:2, espeed:680, braid:0.08, pu:['stun','cloak'] },
+    { cols:11, rows:8,  seed:5150,  enemies:2, espeed:640, braid:0.10, pu:['cloak','stun'] },
+    { cols:12, rows:9,  seed:7777,  enemies:2, espeed:600, braid:0.12, pu:['stun','cloak'] },
+    { cols:13, rows:10, seed:2024,  enemies:3, espeed:560, braid:0.14, pu:['stun','cloak'] },
+    { cols:14, rows:10, seed:31415, enemies:3, espeed:520, braid:0.16, pu:['cloak'] },
+    { cols:15, rows:11, seed:2718,  enemies:3, espeed:490, braid:0.18, pu:['stun'] },
+    { cols:16, rows:12, seed:1618,  enemies:4, espeed:460, braid:0.20, pu:['cloak'] },
+    { cols:17, rows:12, seed:8080,  enemies:4, espeed:430, braid:0.22, pu:['stun'] }
   ];
 
-  var state = null; // current game state
-  var running = false;
-  var lastT = 0;
+  var state = null, running = false, lastT = 0;
 
   // ---------- seeded RNG (mulberry32) ----------
   function rng(seed){
@@ -523,36 +552,59 @@
     };
   }
 
-  // ---------- maze generation (recursive backtracker, perfect maze) ----------
-  // each cell: bit walls  N=1 E=2 S=4 W=8 (1 = wall present)
+  // ---------- maze generation (recursive backtracker -> perfect maze) ----------
+  // each cell: wall bits N=1 E=2 S=4 W=8 (1 = wall present)
   function genMaze(cols, rows, seed){
     var rand = rng(seed);
     var cells = new Array(cols*rows);
-    for(var i=0;i<cells.length;i++) cells[i]=15; // all walls
+    for(var i=0;i<cells.length;i++) cells[i]=15;
     var visited = new Array(cols*rows).fill(false);
-    var stack=[];
-    var cur=0; visited[0]=true; stack.push(0);
+    var stack=[]; var cur=0; visited[0]=true; stack.push(0);
     function idx(cx,cy){return cy*cols+cx;}
     while(stack.length){
       cur = stack[stack.length-1];
       var cx = cur % cols, cy = (cur / cols)|0;
       var nbrs=[];
-      if(cy>0 && !visited[idx(cx,cy-1)]) nbrs.push([idx(cx,cy-1),1,4]);   // N
-      if(cx<cols-1 && !visited[idx(cx+1,cy)]) nbrs.push([idx(cx+1,cy),2,8]); // E
-      if(cy<rows-1 && !visited[idx(cx,cy+1)]) nbrs.push([idx(cx,cy+1),4,1]); // S
-      if(cx>0 && !visited[idx(cx-1,cy)]) nbrs.push([idx(cx-1,cy),8,2]);   // W
+      if(cy>0 && !visited[idx(cx,cy-1)]) nbrs.push([idx(cx,cy-1),1,4]);
+      if(cx<cols-1 && !visited[idx(cx+1,cy)]) nbrs.push([idx(cx+1,cy),2,8]);
+      if(cy<rows-1 && !visited[idx(cx,cy+1)]) nbrs.push([idx(cx,cy+1),4,1]);
+      if(cx>0 && !visited[idx(cx-1,cy)]) nbrs.push([idx(cx-1,cy),8,2]);
       if(nbrs.length===0){ stack.pop(); continue; }
       var pick = nbrs[(rand()*nbrs.length)|0];
-      cells[cur] &= ~pick[1];       // remove wall from current
-      cells[pick[0]] &= ~pick[2];   // remove opposite wall from neighbour
-      visited[pick[0]]=true;
-      stack.push(pick[0]);
+      cells[cur] &= ~pick[1]; cells[pick[0]] &= ~pick[2];
+      visited[pick[0]]=true; stack.push(pick[0]);
+    }
+    return cells;
+  }
+
+  // braiding: knock out some dead-end walls to add loops/density.
+  // Only ever REMOVES walls, so full connectivity (solvability) is preserved.
+  function braidMaze(cells, cols, rows, seed, amount){
+    if(amount<=0) return cells;
+    var rand = rng(seed*13+7);
+    for(var y=0;y<rows;y++){
+      for(var x=0;x<cols;x++){
+        var i=y*cols+x, w=cells[i];
+        var cnt=(w&1?1:0)+(w&2?1:0)+(w&4?1:0)+(w&8?1:0);
+        if(cnt>=3 && rand()<amount){
+          var opts=[];
+          if(y>0    && (w&1)) opts.push([1,4,i-cols]);   // N
+          if(x<cols-1&&(w&2)) opts.push([2,8,i+1]);      // E
+          if(y<rows-1&&(w&4)) opts.push([4,1,i+cols]);   // S
+          if(x>0    && (w&8)) opts.push([8,2,i-1]);      // W
+          if(opts.length){
+            var o = opts[(rand()*opts.length)|0];
+            cells[i]    &= ~o[0];
+            cells[o[2]] &= ~o[1];
+          }
+        }
+      }
     }
     return cells;
   }
 
   function cellOpen(cells, cols, x, y, dir){
-    // dir: 'up','down','left','right' -> is there NO wall (can move)?
+    if(x<0||y<0) return false;
     var i = y*cols+x;
     if(dir==='up')    return (cells[i]&1)===0;
     if(dir==='right') return (cells[i]&2)===0;
@@ -561,19 +613,19 @@
     return false;
   }
 
+  var DIRS = [['up',0,-1],['right',1,0],['down',0,1],['left',-1,0]];
+
   // BFS next-step from (sx,sy) toward (tx,ty); returns [nx,ny] or null
   function bfsStep(cells, cols, rows, sx, sy, tx, ty){
     if(sx===tx && sy===ty) return null;
     var prev = new Array(cols*rows).fill(-1);
     var seen = new Array(cols*rows).fill(false);
-    var q=[sy*cols+sx]; seen[sy*cols+sx]=true;
+    var start=sy*cols+sx, q=[start]; seen[start]=true;
     var target = ty*cols+tx, found=false;
     while(q.length){
       var c=q.shift(); var cx=c%cols, cy=(c/cols)|0;
       if(c===target){found=true;break;}
-      var dirs=[['up',0,-1],['right',1,0],['down',0,1],['left',-1,0]];
-      for(var k=0;k<4;k++){
-        var d=dirs[k];
+      for(var k=0;k<4;k++){ var d=DIRS[k];
         if(cellOpen(cells,cols,cx,cy,d[0])){
           var nx=cx+d[1], ny=cy+d[2], ni=ny*cols+nx;
           if(!seen[ni]){ seen[ni]=true; prev[ni]=c; q.push(ni); }
@@ -582,29 +634,57 @@
     }
     if(!found) return null;
     var t=target;
-    while(prev[t]!==sy*cols+sx && prev[t]!==-1) t=prev[t];
+    while(prev[t]!==start && prev[t]!==-1) t=prev[t];
     return [t%cols,(t/cols)|0];
+  }
+
+  // full BFS path start->target as list of [x,y]; [] if unreachable
+  function bfsPath(cells, cols, rows, sx, sy, tx, ty){
+    var prev = new Array(cols*rows).fill(-1);
+    var seen = new Array(cols*rows).fill(false);
+    var start=sy*cols+sx, q=[start]; seen[start]=true;
+    var target=ty*cols+tx, found=false;
+    while(q.length){ var c=q.shift(); var cx=c%cols, cy=(c/cols)|0;
+      if(c===target){found=true;break;}
+      for(var k=0;k<4;k++){ var d=DIRS[k];
+        if(cellOpen(cells,cols,cx,cy,d[0])){ var nx=cx+d[1], ny=cy+d[2], ni=ny*cols+nx;
+          if(!seen[ni]){seen[ni]=true;prev[ni]=c;q.push(ni);} } }
+    }
+    if(!found) return [];
+    var path=[], t=target;
+    while(t!==-1){ path.unshift([t%cols,(t/cols)|0]); t=prev[t]; }
+    return path;
+  }
+
+  // flood-fill reachability from (sx,sy): boolean[] over cells
+  function reachable(cells, cols, rows, sx, sy){
+    var seen = new Array(cols*rows).fill(false);
+    var start=sy*cols+sx, q=[start]; seen[start]=true;
+    while(q.length){ var c=q.shift(); var cx=c%cols, cy=(c/cols)|0;
+      for(var k=0;k<4;k++){ var d=DIRS[k];
+        if(cellOpen(cells,cols,cx,cy,d[0])){ var nx=cx+d[1], ny=cy+d[2], ni=ny*cols+nx;
+          if(!seen[ni]){ seen[ni]=true; q.push(ni); } } }
+    }
+    return seen;
   }
 
   // ---------- audio (WebAudio, cheap, optional) ----------
   var audio = { ctx:null, muted:false };
   function ensureAudio(){
     if(audio.muted) return;
-    if(!audio.ctx){
-      try{ audio.ctx = new (window.AudioContext||window.webkitAudioContext)(); }
-      catch(e){ audio.ctx=null; }
-    }
+    if(!audio.ctx){ try{ audio.ctx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ audio.ctx=null; } }
     if(audio.ctx && audio.ctx.state==='suspended') audio.ctx.resume();
   }
   function blip(type){
     if(audio.muted || !audio.ctx) return;
     var t=audio.ctx.currentTime;
     var o=audio.ctx.createOscillator(), g=audio.ctx.createGain();
-    var f = type==='enemy'?180 : (type==='win'?660 : (type==='lose'?90 : 440));
-    o.type = type==='enemy'?'sawtooth':'sine';
+    var f = type==='enemy'?180 : (type==='win'?660 : (type==='lose'?90 : (type==='power'?520 : 440)));
+    o.type = type==='enemy'?'sawtooth':(type==='power'?'triangle':'sine');
     o.frequency.setValueAtTime(f,t);
-    if(type==='ping') o.frequency.exponentialRampToValueAtTime(f*1.6,t+0.18);
-    if(type==='win')  o.frequency.exponentialRampToValueAtTime(f*1.5,t+0.22);
+    if(type==='ping')  o.frequency.exponentialRampToValueAtTime(f*1.6,t+0.18);
+    if(type==='win')   o.frequency.exponentialRampToValueAtTime(f*1.5,t+0.22);
+    if(type==='power') o.frequency.exponentialRampToValueAtTime(f*1.9,t+0.12);
     g.gain.setValueAtTime(0.0001,t);
     g.gain.exponentialRampToValueAtTime(type==='enemy'?0.12:0.09,t+0.02);
     g.gain.exponentialRampToValueAtTime(0.0001,t+0.35);
@@ -612,161 +692,243 @@
     o.start(t); o.stop(t+0.4);
   }
 
-  // ---------- state / level setup ----------
-  function newState(levelIdx){
-    var L = LEVELS[levelIdx];
+  // ---------- deterministic level build (used by game AND self-test) ----------
+  function buildLevel(idx){
+    var L = LEVELS[idx];
     var cells = genMaze(L.cols, L.rows, L.seed);
-    var pad = 24;
-    var cell = Math.min((W-pad*2)/L.cols, (H-pad*2)/L.rows);
-    var ox = (W - cell*L.cols)/2;
-    var oy = (H - cell*L.rows)/2;
-    var s = {
-      levelIdx: levelIdx, L:L, cells:cells,
-      cols:L.cols, rows:L.rows, cell:cell, ox:ox, oy:oy,
-      px:0, py:0, exit:[L.cols-1, L.rows-1],
-      pings:[], // {x,y (px center), t0, life}
-      enemies:[],
-      status:'play', // play | win | lose | complete
-      moveCooldown:0
-    };
-    // enemies placed away from start
-    var er = rng(L.seed*7+3);
-    for(var e=0;e<L.enemies;e++){
-      var ex,ey,tries=0;
-      do{ ex=(er()*L.cols)|0; ey=(er()*L.rows)|0; tries++; }
-      while((Math.abs(ex-0)+Math.abs(ey-0) < 4) && tries<50);
-      s.enemies.push({x:ex,y:ey,moveT:0,speed:620 - e*60}); // ms per step
+    braidMaze(cells, L.cols, L.rows, L.seed, L.braid);
+    var exit = [L.cols-1, L.rows-1];
+    var used = {}; used['0_0']=1; used[exit[0]+'_'+exit[1]]=1;
+    // power-ups
+    var pr = rng(L.seed*101+17); var powerups=[];
+    for(var p=0;p<L.pu.length;p++){
+      var x,y,key,tries=0;
+      do{ x=(pr()*L.cols)|0; y=(pr()*L.rows)|0; key=x+'_'+y; tries++; }
+      while((used[key] || (x+y)<3) && tries<300);
+      used[key]=1; powerups.push({x:x,y:y,type:L.pu[p]});
     }
+    // enemy starts (kept away from the player's corner)
+    var er = rng(L.seed*7+3); var estart=[];
+    var minD = Math.max(3, ((L.cols+L.rows)/3)|0);
+    for(var e=0;e<L.enemies;e++){
+      var ex,ey,k2,t2=0;
+      do{ ex=(er()*L.cols)|0; ey=(er()*L.rows)|0; k2=ex+'_'+ey; t2++; }
+      while((used[k2] || (ex+ey)<minD) && t2<300);
+      used[k2]=1; estart.push({x:ex,y:ey});
+    }
+    return { L:L, cells:cells, cols:L.cols, rows:L.rows, exit:exit, powerups:powerups, estart:estart };
+  }
+
+  function newState(idx){
+    var bl = buildLevel(idx);
+    var cell = Math.min((W-48)/bl.cols, (H-48)/bl.rows);
+    var ox = (W - cell*bl.cols)/2, oy = (H - cell*bl.rows)/2;
+    var s = {
+      levelIdx: idx, L:bl.L, cells:bl.cells, cols:bl.cols, rows:bl.rows,
+      cell:cell, ox:ox, oy:oy, px:0, py:0, exit:bl.exit,
+      pings:[], enemies:[], powerups:[],
+      status:'play', moveCooldown:0,
+      exposure:0, cloakT:0, stunT:0, effect:'', demo:false
+    };
+    for(var p=0;p<bl.powerups.length;p++)
+      s.powerups.push({ x:bl.powerups[p].x, y:bl.powerups[p].y, type:bl.powerups[p].type, taken:false });
+    for(var e=0;e<bl.estart.length;e++)
+      s.enemies.push({ x:bl.estart[e].x, y:bl.estart[e].y, moveT:0, speed:bl.L.espeed, state:'patrol', lockT:0, lastDir:null });
     return s;
   }
 
   function cx2px(s,x){ return s.ox + x*s.cell + s.cell/2; }
   function cy2px(s,y){ return s.oy + y*s.cell + s.cell/2; }
 
-  // ---------- input ----------
+  // ---------- input / actions ----------
   function tryMove(dir){
     if(!state || state.status!=='play') return;
     if(state.moveCooldown>0) return;
-    var x=state.px, y=state.py;
-    if(cellOpen(state.cells,state.cols,x,y,dir)){
-      if(dir==='up') state.py--;
-      else if(dir==='down') state.py++;
-      else if(dir==='left') state.px--;
-      else if(dir==='right') state.px++;
-      state.moveCooldown = 110;
-      checkCollisions();
+    var s=state, x=s.px, y=s.py;
+    if(cellOpen(s.cells,s.cols,x,y,dir)){
+      if(dir==='up') s.py--; else if(dir==='down') s.py++;
+      else if(dir==='left') s.px--; else s.px++;
+      s.moveCooldown = MOVE_CD;
+      pickup();
       checkWin();
+    }
+  }
+
+  function pickup(){
+    var s=state;
+    for(var i=0;i<s.powerups.length;i++){
+      var pu=s.powerups[i];
+      if(!pu.taken && pu.x===s.px && pu.y===s.py){
+        pu.taken=true;
+        if(pu.type==='stun'){
+          s.stunT = STUN_MS; s.effect='FREEZE';
+        } else {
+          s.cloakT = CLOAK_MS; s.effect='CLOAK';
+          for(var e=0;e<s.enemies.length;e++){ s.enemies[e].state='patrol'; s.enemies[e].lockT=0; } // cloak drops all locks
+        }
+        blip('power');
+      }
     }
   }
 
   function doPing(){
     if(!state || state.status!=='play') return;
     ensureAudio();
-    var maxLife = reduceMotion ? 900 : 1500;
-    state.pings.push({ x:cx2px(state,state.px), y:cy2px(state,state.py), t0:performance.now(), life:maxLife });
-    if(state.pings.length>4) state.pings.shift();
-    // audio flavour: is an enemy close?
+    var s=state, maxLife = reduceMotion ? 900 : 1500;
+    s.pings.push({ x:cx2px(s,s.px), y:cy2px(s,s.py), t0:performance.now(), life:maxLife });
+    if(s.pings.length>4) s.pings.shift();
+    // a ping is loud: hunters within DETECT cells lock on (unless you're cloaked)
     var near=false;
-    for(var i=0;i<state.enemies.length;i++){
-      if(Math.abs(state.enemies[i].x-state.px)+Math.abs(state.enemies[i].y-state.py) <= 2){ near=true; break; }
+    if(s.cloakT<=0){
+      for(var i=0;i<s.enemies.length;i++){
+        var en=s.enemies[i];
+        var md=Math.abs(en.x-s.px)+Math.abs(en.y-s.py);
+        if(md<=DETECT){ en.state='pursue'; en.lockT=LOCK_MS; if(md<=2) near=true; }
+      }
     }
     blip(near?'enemy':'ping');
   }
 
-  function checkCollisions(){
-    for(var i=0;i<state.enemies.length;i++){
-      if(state.enemies[i].x===state.px && state.enemies[i].y===state.py){
-        loseGame(); return;
-      }
-    }
+  function patrolStep(en){
+    var s=state, opts=[];
+    for(var k=0;k<4;k++){ var d=DIRS[k];
+      if(cellOpen(s.cells,s.cols,en.x,en.y,d[0])) opts.push(d); }
+    if(!opts.length) return;
+    // avoid immediate reversal when another option exists (smoother wander)
+    var rev = en.lastDir==='up'?'down':en.lastDir==='down'?'up':en.lastDir==='left'?'right':en.lastDir==='right'?'left':null;
+    var pool = opts.filter(function(d){ return d[0]!==rev; });
+    if(!pool.length) pool=opts;
+    var pick = pool[(Math.random()*pool.length)|0];
+    en.x+=pick[1]; en.y+=pick[2]; en.lastDir=pick[0];
   }
+
   function checkWin(){
-    if(state.px===state.exit[0] && state.py===state.exit[1]){
-      if(state.levelIdx < LEVELS.length-1){
-        blip('win');
-        var next = state.levelIdx+1;
-        showOverlay('Level clear', 'You made it out. Level '+(next+1)+' is larger — and it is not empty.', '▶ Next level', function(){ startLevel(next); });
-        state.status='win'; running=false;
+    var s=state;
+    if(s.px===s.exit[0] && s.py===s.exit[1]){
+      if(s.levelIdx < LEVELS.length-1){
+        blip('win'); var next=s.levelIdx+1;
+        showOverlay('Level '+(s.levelIdx+1)+' clear',
+          'Out clean. Level '+(next+1)+' of '+LEVELS.length+' is larger and hunts harder.',
+          '▶ Next level', function(){ startLevel(next); });
+        s.status='win'; running=false;
       } else {
-        blip('win');
-        state.status='complete'; running=false;
-        showOverlay('You escaped', 'Both mazes, cleared on memory alone. That is the whole game — now imagine it with the lights fully off.', '↻ Play again', function(){ startLevel(0); });
+        blip('win'); s.status='complete'; running=false;
+        showOverlay('You escaped all '+LEVELS.length,
+          'Ten mazes cleared on memory, nerve, and a well-timed Freeze. That is the whole loop — now imagine it with the lights fully off.',
+          '↻ Play again', function(){ startLevel(0); });
       }
     }
   }
+
   function loseGame(){
     blip('lose');
     state.status='lose'; running=false;
-    showOverlay('The dark found you', 'An enemy caught you. They only show themselves when you ping — so time your pulses.', '↻ Try again', function(){ startLevel(state.levelIdx); });
+    showOverlay('Consumed by the dark',
+      'Your Exposure meter filled — a hunter stayed on you too long. Break contact to bleed it back down, or grab a Freeze / Cloak to shake the chase.',
+      '↻ Try again', function(){ startLevel(state.levelIdx); });
   }
 
   // ---------- overlay ----------
   var startAction = null;
   function showOverlay(title, text, btnLabel, action){
-    ovTitle.textContent = title;
-    ovText.innerHTML = text;
-    startBtn.textContent = btnLabel;
-    startAction = action;
+    ovTitle.textContent = title; ovText.innerHTML = text;
+    startBtn.textContent = btnLabel; startAction = action;
     overlay.classList.remove('hidden');
   }
   function hideOverlay(){ overlay.classList.add('hidden'); }
 
   function startLevel(idx){
     state = newState(idx);
-    lvlLabel.textContent = 'LEVEL '+(idx+1);
+    lvlLabel.textContent = 'LEVEL '+(idx+1)+' / '+LEVELS.length;
     hideOverlay();
-    running = true;
-    lastT = performance.now();
-    // free opening ping so the player sees where they start
-    doPing();
+    running = true; lastT = performance.now();
+    doPing(); // free opening ping
     requestAnimationFrame(loop);
   }
 
   // ---------- update ----------
   function update(dt){
     if(!state || state.status!=='play') return;
-    if(state.moveCooldown>0) state.moveCooldown -= dt;
-    // enemies
-    for(var i=0;i<state.enemies.length;i++){
-      var en=state.enemies[i];
-      en.moveT += dt;
-      if(en.moveT >= en.speed){
-        en.moveT = 0;
-        var step = bfsStep(state.cells, state.cols, state.rows, en.x, en.y, state.px, state.py);
-        if(step){ en.x=step[0]; en.y=step[1]; }
-        checkCollisions();
+    var s=state;
+    if(s.moveCooldown>0) s.moveCooldown -= dt;
+    if(s.cloakT>0) s.cloakT -= dt;
+    if(s.stunT>0)  s.stunT  -= dt;
+
+    var onYou=false;
+    for(var i=0;i<s.enemies.length;i++){
+      var en=s.enemies[i];
+      if(en.lockT>0){ en.lockT-=dt; if(en.lockT<=0) en.state='patrol'; }
+      var md=Math.abs(en.x-s.px)+Math.abs(en.y-s.py);
+      // very close = they feel you (unless cloaked): refresh the lock
+      if(s.cloakT<=0 && md<=1){ en.state='pursue'; if(en.lockT<LOCK_MS) en.lockT=LOCK_MS; }
+      // movement (frozen hunters hold still)
+      if(s.stunT<=0){
+        en.moveT+=dt;
+        if(en.moveT>=en.speed){
+          en.moveT=0;
+          if(en.state==='pursue' && s.cloakT<=0){
+            var step=bfsStep(s.cells,s.cols,s.rows,en.x,en.y,s.px,s.py);
+            if(step){ en.x=step[0]; en.y=step[1]; }
+          } else {
+            patrolStep(en);
+          }
+        }
       }
+      md=Math.abs(en.x-s.px)+Math.abs(en.y-s.py);
+      // exposure only charges from an ACTIVE hunter in contact: not cloaked, not frozen
+      if(md<=1 && s.cloakT<=0 && s.stunT<=0) onYou=true;
     }
-    // expire pings
+    s.exposure += (onYou ? EXPO_UP : -EXPO_DOWN) * dt;
+    if(s.exposure<0) s.exposure=0;
+    if(s.exposure>100) s.exposure=100;
+    if(s.exposure>=100){ loseGame(); return; }
+
     var now=performance.now();
-    state.pings = state.pings.filter(function(p){ return now - p.t0 < p.life; });
+    s.pings = s.pings.filter(function(p){ return now - p.t0 < p.life; });
+    if(s.cloakT<=0 && s.stunT<=0) s.effect='';
+  }
+
+  // ---------- reveal math ----------
+  function wallBrightness(s, x, y, now){
+    var b=0, maxR=Math.max(W,H)*0.5;
+    for(var i=0;i<s.pings.length;i++){
+      var p=s.pings[i]; var age=(now-p.t0)/p.life; if(age>=1) continue;
+      var ring=age*maxR, d=Math.hypot(x-p.x,y-p.y);
+      if(d>ring+6) continue;
+      var band=Math.max(0,1-(ring-d)/(s.cell*3.2));
+      b=Math.max(b, band*(1-age)*Math.max(0,1-d/(maxR*0.7))*1.4);
+    }
+    return Math.min(1,b);
+  }
+  function pointBrightness(s, x, y, now){
+    var b=0, maxR=Math.max(W,H)*0.5;
+    for(var i=0;i<s.pings.length;i++){
+      var p=s.pings[i]; var age=(now-p.t0)/p.life; if(age>=1) continue;
+      var ring=age*maxR, d=Math.hypot(x-p.x,y-p.y);
+      if(d>ring+6) continue;
+      var band=Math.max(0,1-(ring-d)/(s.cell*2.4));
+      b=Math.max(b, band*(1-age)*Math.max(0,1-d/(maxR*0.7))*1.6);
+    }
+    return Math.min(1,b);
   }
 
   // ---------- render ----------
   function render(){
     ctx.clearRect(0,0,W,H);
-    ctx.fillStyle = '#010307';
-    ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#010307'; ctx.fillRect(0,0,W,H);
     if(!state) return;
     var s=state, now=performance.now(), cell=s.cell;
-
-    // compute a reveal field from active pings: for each ping, ring radius grows.
-    // We light wall segments based on distance from ping origin vs ring radius.
     ctx.lineCap='round';
 
-    // draw maze walls, lit by pings
+    // maze walls
     for(var y=0;y<s.rows;y++){
       for(var x=0;x<s.cols;x++){
-        var i=y*s.cols+x;
-        var cxp = s.ox + x*cell, cyp = s.oy + y*cell;
-        var centerx = cxp+cell/2, centery=cyp+cell/2;
-        var bright = wallBrightness(s, centerx, centery, now);
+        var i=y*s.cols+x, cxp=s.ox+x*cell, cyp=s.oy+y*cell;
+        var bright=wallBrightness(s, cxp+cell/2, cyp+cell/2, now);
         if(bright<=0.02) continue;
-        var wallCol = 'rgba(63,224,208,'+ (0.9*bright).toFixed(3) +')';
-        ctx.strokeStyle = wallCol;
-        ctx.shadowColor = 'rgba(74,168,255,'+(0.6*bright).toFixed(3)+')';
-        ctx.shadowBlur = reduceMotion?0:(10*bright);
-        ctx.lineWidth = 2;
+        ctx.strokeStyle='rgba(63,224,208,'+(0.9*bright).toFixed(3)+')';
+        ctx.shadowColor='rgba(74,168,255,'+(0.6*bright).toFixed(3)+')';
+        ctx.shadowBlur=reduceMotion?0:(10*bright); ctx.lineWidth=2;
         ctx.beginPath();
         if(s.cells[i]&1){ ctx.moveTo(cxp,cyp); ctx.lineTo(cxp+cell,cyp); }
         if(s.cells[i]&2){ ctx.moveTo(cxp+cell,cyp); ctx.lineTo(cxp+cell,cyp+cell); }
@@ -777,132 +939,164 @@
     }
     ctx.shadowBlur=0;
 
-    // exit — visible when pinged (glows green)
-    var exb = pointBrightness(s, cx2px(s,s.exit[0]), cy2px(s,s.exit[1]), now);
+    // exit (green, when pinged)
+    var exb=pointBrightness(s, cx2px(s,s.exit[0]), cy2px(s,s.exit[1]), now);
     if(exb>0.02){
-      var ex=cx2px(s,s.exit[0]), ey=cy2px(s,s.exit[1]);
-      ctx.save();
-      ctx.globalAlpha = Math.min(1,exb);
+      var ex=cx2px(s,s.exit[0]), ey=cy2px(s,s.exit[1]), r=cell*0.26;
+      ctx.save(); ctx.globalAlpha=Math.min(1,exb);
       ctx.shadowColor='#5cf2a8'; ctx.shadowBlur=reduceMotion?4:18;
       ctx.strokeStyle='#5cf2a8'; ctx.lineWidth=2.5;
-      var r=cell*0.26;
       ctx.beginPath(); ctx.rect(ex-r,ey-r,r*2,r*2); ctx.stroke();
       ctx.fillStyle='rgba(92,242,168,.5)';
       ctx.beginPath(); ctx.arc(ex,ey,r*0.5,0,Math.PI*2); ctx.fill();
       ctx.restore();
     }
 
-    // enemies — visible ONLY during a ping
-    for(var e=0;e<s.enemies.length;e++){
-      var en=s.enemies[e];
-      var enb = pointBrightness(s, cx2px(s,en.x), cy2px(s,en.y), now);
-      if(enb>0.03){
-        var exx=cx2px(s,en.x), eyy=cy2px(s,en.y), er=cell*0.24;
-        ctx.save();
-        ctx.globalAlpha=Math.min(1,enb);
-        ctx.shadowColor='#ff5a7a'; ctx.shadowBlur=reduceMotion?4:16;
-        ctx.fillStyle='#ff5a7a';
+    // power-ups (when pinged) — Freeze=icy amber diamond, Cloak=violet ring
+    for(var u=0;u<s.powerups.length;u++){
+      var pu=s.powerups[u]; if(pu.taken) continue;
+      var pb=pointBrightness(s, cx2px(s,pu.x), cy2px(s,pu.y), now);
+      if(pb<=0.03) continue;
+      var ux=cx2px(s,pu.x), uy=cy2px(s,pu.y), ur=cell*0.22;
+      ctx.save(); ctx.globalAlpha=Math.min(1,pb);
+      if(pu.type==='stun'){
+        ctx.shadowColor='#7fd0ff'; ctx.shadowBlur=reduceMotion?4:16;
+        ctx.strokeStyle='#bfe9ff'; ctx.fillStyle='rgba(127,208,255,.22)'; ctx.lineWidth=2;
         ctx.beginPath();
-        ctx.moveTo(exx,eyy-er); ctx.lineTo(exx+er,eyy+er); ctx.lineTo(exx-er,eyy+er); ctx.closePath();
-        ctx.fill();
-        ctx.restore();
+        ctx.moveTo(ux,uy-ur); ctx.lineTo(ux+ur,uy); ctx.lineTo(ux,uy+ur); ctx.lineTo(ux-ur,uy); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        ctx.beginPath(); // little snow cross
+        ctx.moveTo(ux-ur*0.55,uy); ctx.lineTo(ux+ur*0.55,uy);
+        ctx.moveTo(ux,uy-ur*0.55); ctx.lineTo(ux,uy+ur*0.55); ctx.stroke();
+      } else {
+        ctx.shadowColor='#b98cff'; ctx.shadowBlur=reduceMotion?4:16;
+        ctx.strokeStyle='#c9a9ff'; ctx.fillStyle='rgba(185,140,255,.18)'; ctx.lineWidth=2;
+        ctx.beginPath(); ctx.arc(ux,uy,ur,0,Math.PI*2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(ux,uy,ur*0.45,0,Math.PI*2); ctx.stroke();
       }
+      ctx.restore();
     }
 
-    // ping rings (bloom)
-    for(var p=0;p<s.pings.length;p++){
-      var pg=s.pings[p];
-      var age=(now-pg.t0)/pg.life; if(age>1) continue;
-      var maxR = Math.max(W,H)*0.5;
-      var r0 = age*maxR;
-      var alpha = (1-age)*0.5;
+    // enemies (when pinged). Frozen = icy blue; hunting-lock adds a faint aura.
+    var frozen = s.stunT>0;
+    for(var e=0;e<s.enemies.length;e++){
+      var en=s.enemies[e];
+      var enb=pointBrightness(s, cx2px(s,en.x), cy2px(s,en.y), now);
+      if(enb<=0.03) continue;
+      var exx=cx2px(s,en.x), eyy=cy2px(s,en.y), er2=cell*0.24;
+      ctx.save(); ctx.globalAlpha=Math.min(1,enb);
+      var col = frozen ? '#7fd0ff' : '#ff5a7a';
+      ctx.shadowColor=col; ctx.shadowBlur=reduceMotion?4:16; ctx.fillStyle=col;
+      ctx.beginPath();
+      ctx.moveTo(exx,eyy-er2); ctx.lineTo(exx+er2,eyy+er2); ctx.lineTo(exx-er2,eyy+er2); ctx.closePath();
+      ctx.fill();
+      if(!frozen && en.state==='pursue' && s.cloakT<=0){ // locked-on aura
+        ctx.globalAlpha=Math.min(1,enb)*0.5; ctx.strokeStyle='#ff5a7a'; ctx.lineWidth=1.5;
+        ctx.beginPath(); ctx.arc(exx,eyy,er2*1.7,0,Math.PI*2); ctx.stroke();
+      }
+      if(frozen){ // ice bracket
+        ctx.globalAlpha=Math.min(1,enb)*0.7; ctx.strokeStyle='#bfe9ff'; ctx.lineWidth=1.5;
+        ctx.beginPath(); ctx.arc(exx,eyy,er2*1.7,0,Math.PI*2); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // ping rings
+    for(var pR=0;pR<s.pings.length;pR++){
+      var pg=s.pings[pR]; var age=(now-pg.t0)/pg.life; if(age>1) continue;
+      var r0=age*Math.max(W,H)*0.5, alpha=(1-age)*0.5;
       ctx.save();
       ctx.strokeStyle='rgba(74,168,255,'+alpha.toFixed(3)+')';
       ctx.shadowColor='rgba(63,224,208,'+alpha.toFixed(3)+')';
-      ctx.shadowBlur=reduceMotion?0:14;
-      ctx.lineWidth=2;
+      ctx.shadowBlur=reduceMotion?0:14; ctx.lineWidth=2;
       ctx.beginPath(); ctx.arc(pg.x,pg.y,r0,0,Math.PI*2); ctx.stroke();
       ctx.restore();
     }
 
-    // player — always faintly visible (soft glow), brighter just after a ping
+    // player — faint always, brighter just after a ping; violet halo while cloaked
     var pxp=cx2px(s,s.px), pyp=cy2px(s,s.py);
-    var pb = 0.5 + 0.5*pointBrightness(s,pxp,pyp,now);
+    var pb2=0.5+0.5*pointBrightness(s,pxp,pyp,now);
     ctx.save();
-    ctx.shadowColor='#3fe0d0'; ctx.shadowBlur=reduceMotion?4:14*pb;
-    ctx.fillStyle='rgba(63,224,208,'+pb.toFixed(3)+')';
+    if(s.cloakT>0){ ctx.shadowColor='#b98cff'; ctx.shadowBlur=reduceMotion?4:16;
+      ctx.strokeStyle='rgba(185,140,255,.7)'; ctx.lineWidth=1.5;
+      ctx.beginPath(); ctx.arc(pxp,pyp,cell*0.3,0,Math.PI*2); ctx.stroke(); }
+    ctx.shadowColor='#3fe0d0'; ctx.shadowBlur=reduceMotion?4:14*pb2;
+    ctx.fillStyle='rgba(63,224,208,'+pb2.toFixed(3)+')';
     ctx.beginPath(); ctx.arc(pxp,pyp,cell*0.16,0,Math.PI*2); ctx.fill();
     ctx.restore();
+
+    // exposure danger vignette (visible even in the dark for feedback)
+    if(s.exposure>20){
+      var va=(s.exposure-20)/80*0.55;
+      var g=ctx.createRadialGradient(W/2,H/2,H*0.30,W/2,H/2,H*0.72);
+      g.addColorStop(0,'rgba(255,60,90,0)');
+      g.addColorStop(1,'rgba(255,40,70,'+va.toFixed(3)+')');
+      ctx.save(); ctx.fillStyle=g; ctx.fillRect(0,0,W,H); ctx.restore();
+    }
+
+    drawHUD(s);
   }
 
-  // brightness of a wall-cell center given active pings.
-  // ring passes the point -> flash, then fades. Also a small ambient reveal radius.
-  function wallBrightness(s, x, y, now){
-    var b=0;
-    for(var i=0;i<s.pings.length;i++){
-      var p=s.pings[i];
-      var age=(now-p.t0)/p.life; if(age>=1) continue;
-      var maxR=Math.max(W,H)*0.5;
-      var ring=age*maxR;
-      var d=Math.hypot(x-p.x,y-p.y);
-      if(d>ring+6) continue;                 // ring hasn't reached it yet
-      var sincePass = ring - d;              // px the ring has travelled past it
-      var band = Math.max(0, 1 - sincePass/(s.cell*3.2)); // fade after ring passes
-      var overall = (1-age);                 // whole ping fades over life
-      var reach = Math.max(0, 1 - d/(maxR*0.7)); // nearer = brighter
-      b = Math.max(b, band*overall*reach*1.4);
-    }
-    return Math.min(1,b);
+  // ---------- HUD (drawn on canvas so it's part of any capture) ----------
+  function roundRect(x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
   }
-  // brightness for a point object (exit/enemy/player) — similar but tighter flash
-  function pointBrightness(s, x, y, now){
-    var b=0;
-    for(var i=0;i<s.pings.length;i++){
-      var p=s.pings[i];
-      var age=(now-p.t0)/p.life; if(age>=1) continue;
-      var maxR=Math.max(W,H)*0.5;
-      var ring=age*maxR;
-      var d=Math.hypot(x-p.x,y-p.y);
-      if(d>ring+6) continue;
-      var sincePass=ring-d;
-      var band=Math.max(0,1-sincePass/(s.cell*2.4));
-      var overall=(1-age);
-      var reach=Math.max(0,1-d/(maxR*0.7));
-      b=Math.max(b,band*overall*reach*1.6);
+  function drawHUD(s){
+    ctx.save();
+    ctx.textBaseline='middle';
+    // EXPOSURE meter (top-left)
+    var mx=14,my=16,mw=190,mh=13, f=s.exposure/100;
+    ctx.font='700 10px "Space Mono", monospace';
+    ctx.fillStyle='#8ba0b4'; ctx.textAlign='left';
+    ctx.fillText('EXPOSURE', mx, my-8);
+    ctx.fillStyle='rgba(255,255,255,0.07)'; roundRect(mx,my,mw,mh,6); ctx.fill();
+    // fill: cyan -> amber -> red
+    var r=Math.round(63+(255-63)*Math.min(1,f*1.3));
+    var g=Math.round(224-(224-40)*Math.min(1,f*1.15));
+    var bl=Math.round(208-(208-70)*Math.min(1,f*1.2));
+    if(f>0.001){
+      ctx.fillStyle='rgb('+r+','+g+','+bl+')';
+      roundRect(mx,my,Math.max(mh,mw*f),mh,6); ctx.fill();
     }
-    return Math.min(1,b);
+    ctx.strokeStyle='rgba(255,255,255,0.14)'; ctx.lineWidth=1; roundRect(mx,my,mw,mh,6); ctx.stroke();
+
+    // Active effects (top-right badges w/ countdown)
+    var bx=W-14; ctx.textAlign='right';
+    function badge(label, secs, fill, ink){
+      var txt=label+' '+Math.ceil(secs/1000)+'s';
+      ctx.font='700 11px "Space Mono", monospace';
+      var tw=ctx.measureText(txt).width, pad=9, bw=tw+pad*2, bh=22, byy=12;
+      ctx.fillStyle=fill; roundRect(bx-bw,byy,bw,bh,7); ctx.fill();
+      ctx.fillStyle=ink; ctx.textAlign='left';
+      ctx.fillText(txt, bx-bw+pad, byy+bh/2+1);
+      ctx.textAlign='right'; bx -= (bw+8);
+    }
+    if(s.stunT>0)  badge('❄ FREEZE', s.stunT,  'rgba(127,208,255,0.20)', '#bfe9ff');
+    if(s.cloakT>0) badge('◐ CLOAK',  s.cloakT, 'rgba(185,140,255,0.20)', '#d8c4ff');
+    ctx.restore();
   }
 
   // ---------- main loop ----------
   function loop(t){
     if(!running) return;
-    var dt=t-lastT; lastT=t;
-    if(dt>100) dt=100;
-    update(dt);
-    render();
+    var dt=t-lastT; lastT=t; if(dt>100) dt=100;
+    update(dt); render();
     if(running) requestAnimationFrame(loop);
   }
-
-  // keep rendering a static frame even when not "running" (e.g. overlay up) so the
-  // last state is visible behind the translucent overlay
   function renderStaticOnce(){ render(); }
 
   // ---------- events ----------
-  var KEYS = {
-    'ArrowUp':'up','KeyW':'up','ArrowDown':'down','KeyS':'down',
-    'ArrowLeft':'left','KeyA':'left','ArrowRight':'right','KeyD':'right'
-  };
+  var KEYS = { 'ArrowUp':'up','KeyW':'up','ArrowDown':'down','KeyS':'down',
+    'ArrowLeft':'left','KeyA':'left','ArrowRight':'right','KeyD':'right' };
   document.addEventListener('keydown', function(ev){
-    // Only capture game keys when the game is active or canvas region focused-ish.
     if(ev.code==='Space'){
       if(running || (state && overlay.classList.contains('hidden'))){ ev.preventDefault(); doPing(); }
       else if(!overlay.classList.contains('hidden')){ ev.preventDefault(); startBtn.click(); }
       return;
     }
-    if(KEYS[ev.code]){
-      if(running){ ev.preventDefault(); tryMove(KEYS[ev.code]); }
-      return;
-    }
+    if(KEYS[ev.code]){ if(running){ ev.preventDefault(); tryMove(KEYS[ev.code]); } return; }
     if(ev.code==='KeyR'){ if(state){ ev.preventDefault(); startLevel(state.levelIdx); } }
   });
 
@@ -919,20 +1113,58 @@
     if(!audio.muted) ensureAudio();
   });
 
-  // touch / on-screen controls
   var touch=document.getElementById('touch');
   touch.addEventListener('click', function(ev){
     var b=ev.target.closest('button'); if(!b) return;
     if(b.hasAttribute('data-ping')){ doPing(); return; }
     var d=b.getAttribute('data-dir'); if(d) tryMove(d);
   });
-
-  // canvas click / tap = ping (arcade feel)
   canvas.addEventListener('pointerdown', function(ev){
     ev.preventDefault();
     if(running) doPing();
     else if(!overlay.classList.contains('hidden')) startBtn.click();
   });
+
+  // ---------- solvability self-test (all 10 levels) ----------
+  (function selfTest(){
+    var res={ levels:LEVELS.length, allSolvable:true, detail:[] };
+    for(var i=0;i<LEVELS.length;i++){
+      var bl=buildLevel(i);
+      var seen=reachable(bl.cells,bl.cols,bl.rows,0,0);
+      var exitOK=!!seen[bl.exit[1]*bl.cols+bl.exit[0]];
+      var puOK=true;
+      for(var p=0;p<bl.powerups.length;p++){ if(!seen[bl.powerups[p].y*bl.cols+bl.powerups[p].x]) puOK=false; }
+      var ok=exitOK&&puOK; if(!ok) res.allSolvable=false;
+      res.detail.push({ level:i+1, exitReachable:exitOK, powerupsReachable:puOK,
+        enemies:bl.estart.length, powerups:bl.powerups.length });
+    }
+    window.__ECHO_SELFTEST=res;
+    try{ console.log('[EchoMaze] self-test — all '+res.levels+' levels solvable: '+res.allSolvable); }catch(e){}
+  })();
+
+  // ---------- capture hook: deterministic "money shot" (Freeze escapes a hunter) ----------
+  // Stages a stationary hunter and a Freeze pickup on the solution path so a
+  // headless recorder can film: ping -> reveal hunter -> grab Freeze -> walk past.
+  window.__ECHO_DEMO=function(){
+    var idx=4; var s=newState(idx);
+    var path=bfsPath(s.cells,s.cols,s.rows,0,0,s.exit[0],s.exit[1]);
+    if(path.length<6) { idx=5; s=newState(idx); path=bfsPath(s.cells,s.cols,s.rows,0,0,s.exit[0],s.exit[1]); }
+    var puCell=path[2], enCell=path[4];
+    s.powerups=[{ x:puCell[0], y:puCell[1], type:'stun', taken:false }];
+    s.enemies=[{ x:enCell[0], y:enCell[1], moveT:0, speed:1e12, state:'patrol', lockT:0, lastDir:null }]; // held for capture
+    s.demo=true;
+    state=s; lvlLabel.textContent='DEMO'; hideOverlay();
+    running=true; lastT=performance.now(); requestAnimationFrame(loop);
+    doPing();
+    var moves=[];
+    for(var i=1;i<path.length && i<=5;i++){
+      var a=path[i-1], b=path[i];
+      moves.push(b[0]>a[0]?'right':b[0]<a[0]?'left':b[1]>a[1]?'down':'up');
+    }
+    return { moves:moves, pu:puCell, enemy:enCell, level:idx+1 };
+  };
+  window.__ECHO_PING=function(){ doPing(); };
+  window.__ECHO_MOVE=function(d){ tryMove(d); };
 
   // initial idle frame
   state = newState(0);
