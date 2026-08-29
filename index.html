@@ -504,7 +504,7 @@
   //    trail, Freeze halts it, and the trail goes cold if you stay silent.
   //  - Per-level SCORE + 3-STAR rating (time / pings used / exposure), best
   //    saved per level to localStorage. No external calls. Hand-written.
-  // (The v3 ping-battery / quiet-loud economy was removed by request.)
+  // (The earlier ping-resource / quiet-loud split was removed by request.)
   // ============================================================
   var canvas = document.getElementById('game');
   var ctx = canvas.getContext('2d');
@@ -1171,7 +1171,7 @@
     else if(!overlay.classList.contains('hidden')) startBtn.click();
   });
 
-  // ---------- solvability self-test (10 levels; unconstrained by battery) ----------
+  // ---------- solvability self-test (10 levels; unlimited pings) ----------
   (function selfTest(){
     var res={ levels:LEVELS.length, allSolvable:true, detail:[] };
     for(var i=0;i<LEVELS.length;i++){
