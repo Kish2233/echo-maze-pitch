@@ -177,10 +177,7 @@
     -webkit-user-select:none;touch-action:manipulation}
   .touch button:active{background:#12202e}
   .touch .ping{grid-column:1 / span 3;grid-row:3;width:auto;font-family:"Space Mono",monospace;
-    font-size:.78rem;letter-spacing:.1em;color:var(--bg);background:var(--cyan);border:0;font-weight:700}
-  .touch .loud{grid-column:3;grid-row:1;font-family:"Space Mono",monospace;font-size:.62rem;
-    letter-spacing:.06em;color:#04121a;background:#ffb454;border:0;font-weight:700}
-  .touch .loud:active{filter:brightness(1.1)}
+    font-size:.8rem;letter-spacing:.14em;color:var(--bg);background:var(--cyan);border:0;font-weight:700}
   .touch .up{grid-column:2;grid-row:1}
   .touch .left{grid-column:1;grid-row:2}
   .touch .down{grid-column:2;grid-row:2}
@@ -350,7 +347,7 @@
         </svg>
         <span class="num mono"></span>
         <h3>Survive</h3>
-        <p>Pings burn battery. Go <b>quiet</b> to stay hidden; go <b>loud</b> to see far — but a loud pulse wakes hunters and pulls the Stalker to the sound.</p>
+        <p>Enemies show only when you ping. Every ping is heard — hunters wake and the blind <b>Stalker</b> drifts toward the sound. Freeze or Cloak to escape.</p>
       </div>
     </div>
   </div>
@@ -372,7 +369,7 @@
       </div>
       <div class="feature">
         <svg class="ficon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 12 l18 34 H14 z" fill="none" stroke="#ff5a7a" stroke-width="2"/><circle cx="32" cy="40" r="2.5" fill="#ff5a7a"/><circle cx="20" cy="30" r="2" fill="#3fe0d0"/><circle cx="44" cy="30" r="2" fill="#3fe0d0"/></svg>
-        <div><h3>Ping economy &amp; the Stalker</h3><p>A battery gauge makes every ping a choice. Quiet pings hide you; loud pings feed the <b>Stalker</b>, a blind hunter that homes in on sound. Freeze, Cloak &amp; Recharge cells tip the odds; ★ ratings reward efficient play.</p></div>
+        <div><h3>Hunters &amp; the Stalker</h3><p>Ten levels of enemies invisible until pinged. Hunters lock on and chase; the blind <b>Stalker</b> homes toward the sound of each ping. Freeze &amp; Cloak tip the odds, and ★ ratings reward fast, efficient, low-exposure runs.</p></div>
       </div>
       <div class="feature">
         <svg class="ficon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="16" fill="none" stroke="#16202c" stroke-width="2"/><circle cx="32" cy="32" r="6" fill="#3fe0d0"/><path d="M32 8 V16" stroke="#4aa8ff" stroke-width="3" stroke-linecap="round"/></svg>
@@ -444,27 +441,25 @@
           aria-label="Echo Maze prototype. Press space or the on-screen ping button to reveal the maze walls, then use arrow keys or WASD to move to the exit while avoiding enemies."></canvas>
         <div class="game-overlay" id="overlay" role="dialog" aria-labelledby="ov-title">
           <h3 id="ov-title">Echo Maze</h3>
-          <p id="ov-text">Find the exit in the dark across 10 levels. <span class="kbd">Space</span> = <b>quiet</b> ping (short, silent); <span class="kbd">L</span> = <b>loud</b> ping (wide, but it alerts hunters and draws the Stalker). Ping costs <b>battery</b> — it recharges over time, and Recharge cells top it up. <span class="kbd">↑↓←→</span> / <span class="kbd">WASD</span> move. Grab <b>Freeze</b> &amp; <b>Cloak</b>; keep your Exposure meter from filling. Earn up to ★★★ per level.</p>
+          <p id="ov-text">Find the exit in the dark across 10 levels. <span class="kbd">Space</span> sends a sonar <b>ping</b> that lights the walls, then fades. <span class="kbd">↑↓←→</span> / <span class="kbd">WASD</span> move. Enemies show only when you ping — and every ping is heard, so the <b>Stalker</b> drifts toward it. Grab <b>Freeze</b> &amp; <b>Cloak</b>; keep your Exposure meter from filling. Earn up to ★★★ per level.</p>
           <button class="btn btn-primary" id="startBtn">▶ Start</button>
         </div>
       </div>
     </div>
 
     <div class="controls-help" aria-hidden="true">
-      <span><span class="kbd">Space</span> quiet ping</span>
-      <span><span class="kbd">L</span> / <span class="kbd">⇧Space</span> loud ping</span>
+      <span><span class="kbd">Space</span> ping</span>
       <span><span class="kbd">↑ ↓ ← →</span> / <span class="kbd">WASD</span> move</span>
       <span><span class="kbd">R</span> restart</span>
-      <span>Pick-ups: <span class="kbd">Freeze</span> · <span class="kbd">Cloak</span> · <span class="kbd">Recharge</span></span>
+      <span>Pick-ups: <span class="kbd">Freeze</span> · <span class="kbd">Cloak</span></span>
     </div>
 
     <div class="touch" id="touch" role="group" aria-label="Touch controls">
       <button class="up" data-dir="up" aria-label="Move up">▲</button>
-      <button class="loud" data-loud aria-label="Loud ping (wide, alerts enemies)">◉ LOUD</button>
       <button class="left" data-dir="left" aria-label="Move left">◀</button>
       <button class="down" data-dir="down" aria-label="Move down">▼</button>
       <button class="right" data-dir="right" aria-label="Move right">▶</button>
-      <button class="ping" data-ping aria-label="Quiet ping (short, silent)">· QUIET PING</button>
+      <button class="ping" data-ping aria-label="Ping">◉ PING</button>
     </div>
   </div>
 </section>
@@ -499,18 +494,17 @@
 (function(){
   "use strict";
   // ============================================================
-  // ECHO MAZE — self-contained playable prototype (v3: Ping Economy)
-  // Extends v2: sonar reveal, Exposure lose-meter, escapable Hunters
-  // (patrol/pursue/lose-lock), Freeze + Cloak power-ups, 10 solvable levels.
-  // NEW in v3:
-  //  - PING ECONOMY: a battery gauge that regenerates + Recharge pickups.
-  //    QUIET ping (tap): short radius, cheap, SILENT (no alert).
-  //    LOUD ping (L / hold): wide radius, costly, ALERTS Hunters and draws
-  //    the Stalker to the ping origin. Revealed walls slowly memory-fade.
-  //  - STALKER (Listener): blind to sight, drifts toward your last LOUD ping;
-  //    quiet keeps you hidden. Freeze/Cloak still work. Appears level 5+.
-  //  - SCORE + 3-STAR rating per level (time / pings / exposure), best saved
-  //    to localStorage. No external calls. Hand-written.
+  // ECHO MAZE — self-contained playable prototype (v3.1)
+  //  - Single sonar ping (v2 wave/reveal): tap to send one pulse that lights
+  //    nearby walls, the exit, enemies, and power-ups, then fades. Unlimited.
+  //  - Exposure lose-meter; escapable Hunters (patrol/pursue/lose-lock);
+  //    Freeze + Cloak power-ups; 10 BFS-verified-solvable levels.
+  //  - STALKER (Listener, level 5+): blind to sight, drifts toward the origin
+  //    of your MOST RECENT ping (every ping is audible now). Cloak drops the
+  //    trail, Freeze halts it, and the trail goes cold if you stay silent.
+  //  - Per-level SCORE + 3-STAR rating (time / pings used / exposure), best
+  //    saved per level to localStorage. No external calls. Hand-written.
+  // (The v3 ping-battery / quiet-loud economy was removed by request.)
   // ============================================================
   var canvas = document.getElementById('game');
   var ctx = canvas.getContext('2d');
@@ -527,37 +521,27 @@
 
   // ---------- tuning ----------
   var LOCK_MS   = 3200;    // a Hunter lock lasts this long without refresh
-  var DETECT    = 4;       // LOUD ping within this many cells locks a Hunter
+  var DETECT    = 3;       // a ping within this many cells locks a Hunter
   var STUN_MS   = 3500;    // Freeze duration
   var CLOAK_MS  = 4200;    // Cloak duration
-  var EXPO_UP   = 100/1500;// exposure gained per ms while an active hunter is on you
+  var EXPO_UP   = 100/1500;// exposure gained per ms while an active enemy is on you
   var EXPO_DOWN = 100/1050;// exposure lost per ms when clear (empties faster -> escape reliable)
   var MOVE_CD   = 110;     // ms between player steps
-  // v3 ping economy
-  var BATTERY_MAX = 100;
-  var QUIET_COST  = 13;
-  var LOUD_COST   = 27;
-  var REGEN       = 7/1000;  // battery per ms (~7/s)
-  var RECHARGE    = 48;      // battery restored by a Recharge pickup
-  var QUIET_REACH = 0.42;    // ping ring radius as fraction of the base reach
-  var LOUD_REACH  = 0.92;
-  var MEM_FADE    = 1/6500;  // wall-memory brightness lost per ms (fades in ~6.5s)
-  var LOUD_TRAIL_MS = 5200;  // Stalker keeps the loud-ping trail this long
+  var STALK_TRAIL_MS = 5200; // Stalker keeps the ping trail this long after your last ping
 
   // ---------- Levels: 10, difficulty ramp ----------
-  // Stalkers arrive level 5 (idx 4) and mix with Hunters later; recharge
-  // pickups scale up with maze size so the battery budget stays fair.
+  // Stalkers arrive level 5 (idx 4) and mix with Hunters later.
   var LEVELS = [
-    { cols:8,  rows:6,  seed:1337,  enemies:1, espeed:760, braid:0.00, pu:['stun'],         stalkers:0, recharge:2 },
-    { cols:9,  rows:7,  seed:90210, enemies:1, espeed:720, braid:0.05, pu:['stun','cloak'], stalkers:0, recharge:2 },
-    { cols:10, rows:8,  seed:4242,  enemies:2, espeed:680, braid:0.08, pu:['stun','cloak'], stalkers:0, recharge:2 },
-    { cols:11, rows:8,  seed:5150,  enemies:2, espeed:640, braid:0.10, pu:['cloak','stun'], stalkers:0, recharge:2 },
-    { cols:12, rows:9,  seed:7777,  enemies:2, espeed:600, braid:0.12, pu:['stun','cloak'], stalkers:1, recharge:3 },
-    { cols:13, rows:10, seed:2024,  enemies:2, espeed:560, braid:0.14, pu:['stun','cloak'], stalkers:1, recharge:3 },
-    { cols:14, rows:10, seed:31415, enemies:2, espeed:520, braid:0.16, pu:['cloak'],        stalkers:1, recharge:3 },
-    { cols:15, rows:11, seed:2718,  enemies:2, espeed:490, braid:0.18, pu:['stun'],         stalkers:2, recharge:3 },
-    { cols:16, rows:12, seed:1618,  enemies:3, espeed:460, braid:0.20, pu:['cloak'],        stalkers:2, recharge:4 },
-    { cols:17, rows:12, seed:8080,  enemies:3, espeed:430, braid:0.22, pu:['stun'],         stalkers:2, recharge:4 }
+    { cols:8,  rows:6,  seed:1337,  enemies:1, espeed:760, braid:0.00, pu:['stun'],         stalkers:0 },
+    { cols:9,  rows:7,  seed:90210, enemies:1, espeed:720, braid:0.05, pu:['stun','cloak'], stalkers:0 },
+    { cols:10, rows:8,  seed:4242,  enemies:2, espeed:680, braid:0.08, pu:['stun','cloak'], stalkers:0 },
+    { cols:11, rows:8,  seed:5150,  enemies:2, espeed:640, braid:0.10, pu:['cloak','stun'], stalkers:0 },
+    { cols:12, rows:9,  seed:7777,  enemies:2, espeed:600, braid:0.12, pu:['stun','cloak'], stalkers:1 },
+    { cols:13, rows:10, seed:2024,  enemies:2, espeed:560, braid:0.14, pu:['stun','cloak'], stalkers:1 },
+    { cols:14, rows:10, seed:31415, enemies:2, espeed:520, braid:0.16, pu:['cloak'],        stalkers:1 },
+    { cols:15, rows:11, seed:2718,  enemies:2, espeed:490, braid:0.18, pu:['stun'],         stalkers:2 },
+    { cols:16, rows:12, seed:1618,  enemies:3, espeed:460, braid:0.20, pu:['cloak'],        stalkers:2 },
+    { cols:17, rows:12, seed:8080,  enemies:3, espeed:430, braid:0.22, pu:['stun'],         stalkers:2 }
   ];
 
   var BEST_KEY = 'echomaze_v3_best';
@@ -599,8 +583,8 @@
     return cells;
   }
 
-  // braiding: knock out some dead-end walls -> loops/density. Only REMOVES
-  // walls, so full connectivity (solvability) is preserved.
+  // braiding: knock out some dead-end walls -> loops. Only REMOVES walls, so
+  // full connectivity (solvability) is preserved.
   function braidMaze(cells, cols, rows, seed, amount){
     if(amount<=0) return cells;
     var rand = rng(seed*13+7);
@@ -691,19 +675,17 @@
     if(audio.muted || !audio.ctx) return;
     var t=audio.ctx.currentTime;
     var o=audio.ctx.createOscillator(), g=audio.ctx.createGain();
-    var f = type==='enemy'?180 : (type==='win'?660 : (type==='lose'?90 :
-            (type==='power'?520 : (type==='loud'?300 : (type==='empty'?140 : 440)))));
-    o.type = (type==='enemy'||type==='empty')?'sawtooth':(type==='power'?'triangle':'sine');
+    var f = type==='enemy'?180 : (type==='win'?660 : (type==='lose'?90 : (type==='power'?520 : 440)));
+    o.type = type==='enemy'?'sawtooth':(type==='power'?'triangle':'sine');
     o.frequency.setValueAtTime(f,t);
     if(type==='ping')  o.frequency.exponentialRampToValueAtTime(f*1.6,t+0.18);
-    if(type==='loud')  o.frequency.exponentialRampToValueAtTime(f*1.35,t+0.30);
     if(type==='win')   o.frequency.exponentialRampToValueAtTime(f*1.5,t+0.22);
     if(type==='power') o.frequency.exponentialRampToValueAtTime(f*1.9,t+0.12);
     g.gain.setValueAtTime(0.0001,t);
-    g.gain.exponentialRampToValueAtTime(type==='enemy'?0.12:(type==='empty'?0.05:0.09),t+0.02);
-    g.gain.exponentialRampToValueAtTime(0.0001,t+ (type==='loud'?0.5:0.35));
+    g.gain.exponentialRampToValueAtTime(type==='enemy'?0.12:0.09,t+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+0.35);
     o.connect(g); g.connect(audio.ctx.destination);
-    o.start(t); o.stop(t+ (type==='loud'?0.55:0.4));
+    o.start(t); o.stop(t+0.4);
   }
 
   // ---------- deterministic level build (used by game AND self-test) ----------
@@ -721,14 +703,6 @@
       while((used[key] || (x+y)<3) && tries<300);
       used[key]=1; powerups.push({x:x,y:y,type:L.pu[p]});
     }
-    // recharge pickups
-    var rr = rng(L.seed*211+29); var recharges=[];
-    for(var c=0;c<(L.recharge||0);c++){
-      var rx,ry,rk,rt=0;
-      do{ rx=(rr()*L.cols)|0; ry=(rr()*L.rows)|0; rk=rx+'_'+ry; rt++; }
-      while((used[rk] || (rx+ry)<2) && rt<300);
-      used[rk]=1; recharges.push({x:rx,y:ry});
-    }
     // enemies: Hunters then Stalkers, kept away from the start corner
     var er = rng(L.seed*7+3); var estart=[];
     var minD = Math.max(3, ((L.cols+L.rows)/3)|0);
@@ -741,8 +715,7 @@
     for(var e=0;e<L.enemies;e++) place('hunter');
     for(var s2=0;s2<(L.stalkers||0);s2++) place('stalker');
     var path = bfsPath(cells, L.cols, L.rows, 0,0, exit[0], exit[1]);
-    return { L:L, cells:cells, cols:L.cols, rows:L.rows, exit:exit,
-             powerups:powerups, recharges:recharges, estart:estart, path:path };
+    return { L:L, cells:cells, cols:L.cols, rows:L.rows, exit:exit, powerups:powerups, estart:estart, path:path };
   }
 
   function newState(idx){
@@ -752,19 +725,16 @@
     var s = {
       levelIdx: idx, L:bl.L, cells:bl.cells, cols:bl.cols, rows:bl.rows,
       cell:cell, ox:ox, oy:oy, px:0, py:0, exit:bl.exit,
-      pings:[], enemies:[], powerups:[], recharges:[],
+      pings:[], enemies:[], powerups:[],
       status:'play', moveCooldown:0,
       exposure:0, cloakT:0, stunT:0, effect:'',
-      battery:BATTERY_MAX, lastLoud:null, loudT:0, lastMode:'quiet',
-      reveal:new Float32Array(bl.cols*bl.rows),
-      stats:{ t0:performance.now(), pings:0, loud:0, expoTime:0 },
+      trail:null, trailT:0,     // origin of the most recent ping (Stalker homes here)
+      stats:{ t0:performance.now(), pings:0, expoTime:0 },
       parLen: bl.path.length>1 ? bl.path.length-1 : 1,
       demo:false
     };
     for(var p=0;p<bl.powerups.length;p++)
       s.powerups.push({ x:bl.powerups[p].x, y:bl.powerups[p].y, type:bl.powerups[p].type, taken:false });
-    for(var c=0;c<bl.recharges.length;c++)
-      s.recharges.push({ x:bl.recharges[c].x, y:bl.recharges[c].y, taken:false });
     for(var e=0;e<bl.estart.length;e++){
       var t=bl.estart[e].type;
       s.enemies.push({ x:bl.estart[e].x, y:bl.estart[e].y, type:t, moveT:0,
@@ -809,42 +779,32 @@
       if(!pu.taken && pu.x===s.px && pu.y===s.py){
         pu.taken=true;
         if(pu.type==='stun'){ s.stunT=STUN_MS; s.effect='FREEZE'; }
-        else { s.cloakT=CLOAK_MS; s.effect='CLOAK'; s.lastLoud=null; // cloak muffles: drops the Stalker trail
+        else { s.cloakT=CLOAK_MS; s.effect='CLOAK'; s.trail=null; // cloak muffles: drops the Stalker trail
           for(var e=0;e<s.enemies.length;e++){ s.enemies[e].state='patrol'; s.enemies[e].lockT=0; } }
         blip('power');
       }
     }
-    for(var r=0;r<s.recharges.length;r++){
-      var rc=s.recharges[r];
-      if(!rc.taken && rc.x===s.px && rc.y===s.py){
-        rc.taken=true; s.battery=Math.min(BATTERY_MAX, s.battery+RECHARGE); blip('power');
-      }
-    }
   }
 
-  function doPing(loud){
+  // ONE ping type — the original v2 sonar wave. Every ping is audible: it locks
+  // nearby Hunters and drops the trail the Stalker homes toward (unless cloaked).
+  function doPing(){
     if(!state || state.status!=='play') return;
-    var s=state, cost = loud?LOUD_COST:QUIET_COST;
-    if(s.battery < cost){ blip('empty'); return; }   // not enough charge
-    s.battery -= cost;
     ensureAudio();
-    var maxLife = reduceMotion ? 900 : 1500;
-    s.pings.push({ x:cx2px(s,s.px), y:cy2px(s,s.py), t0:performance.now(), life:maxLife,
-      reach:(loud?LOUD_REACH:QUIET_REACH), loud:!!loud });
+    var s=state, maxLife = reduceMotion ? 900 : 1500;
+    s.pings.push({ x:cx2px(s,s.px), y:cy2px(s,s.py), t0:performance.now(), life:maxLife });
     if(s.pings.length>4) s.pings.shift();
-    s.stats.pings++; s.lastMode = loud?'loud':'quiet';
-    if(loud){
-      s.stats.loud++;
-      if(s.cloakT<=0){                               // cloak = silent even when loud
-        s.lastLoud = { x:s.px, y:s.py }; s.loudT = 0;  // Stalkers home in on this
-        for(var i=0;i<s.enemies.length;i++){           // Hunters within range lock on
-          var en=s.enemies[i]; if(en.type!=='hunter') continue;
-          var md=Math.abs(en.x-s.px)+Math.abs(en.y-s.py);
-          if(md<=DETECT){ en.state='pursue'; en.lockT=LOCK_MS; }
-        }
+    s.stats.pings++;
+    var near=false;
+    if(s.cloakT<=0){
+      s.trail = { x:s.px, y:s.py }; s.trailT = 0;         // Stalker heads for this
+      for(var i=0;i<s.enemies.length;i++){                // Hunters within range lock on
+        var en=s.enemies[i]; if(en.type!=='hunter') continue;
+        var md=Math.abs(en.x-s.px)+Math.abs(en.y-s.py);
+        if(md<=DETECT){ en.state='pursue'; en.lockT=LOCK_MS; if(md<=2) near=true; }
       }
     }
-    blip(loud?'loud':'ping');
+    blip(near?'enemy':'ping');
   }
 
   function patrolStep(en){
@@ -864,8 +824,7 @@
     if(s.px===s.exit[0] && s.py===s.exit[1]){
       var res = scoreLevel(s);
       var isBest = saveBest(s.levelIdx, res);
-      var starStr = stars(res.stars);
-      var line = 'Score <b>'+res.score+'</b> · '+starStr+' · '+(res.timeMs/1000).toFixed(1)+'s · '+res.pings+' pings';
+      var line = 'Score <b>'+res.score+'</b> · '+stars(res.stars)+' · '+(res.timeMs/1000).toFixed(1)+'s · '+res.pings+' pings';
       var prev = bestFor(s.levelIdx);
       var bestLine = prev ? ('<br><span style="color:#8ba0b4">Best: '+prev.score+' · '+stars(prev.stars)+(isBest?' — new best!':'')+'</span>') : '';
       if(s.levelIdx < LEVELS.length-1){
@@ -877,7 +836,7 @@
       } else {
         blip('win'); s.status='complete';running=false;
         showOverlay('You escaped all '+LEVELS.length,
-          line + bestLine + '<br><br>Ten mazes cleared on memory, nerve, battery, and silence. That is the whole loop.',
+          line + bestLine + '<br><br>Ten mazes cleared on memory and nerve. That is the whole loop — now imagine it with the lights fully off.',
           '↻ Play again', function(){ startLevel(0); });
       }
     }
@@ -885,9 +844,9 @@
 
   function scoreLevel(s){
     var timeMs = performance.now() - s.stats.t0;
-    var par = (s.cols+s.rows)*700;                 // generous par time (ms)
+    var par = (s.cols+s.rows)*700;
     var timeScore = Math.max(0, 1 - Math.max(0, timeMs-par)/(par*1.6));
-    var pingPar = Math.ceil(s.parLen/2)+3;         // efficient pinging target
+    var pingPar = Math.ceil(s.parLen/2)+3;                // efficient pinging target
     var pingScore = Math.max(0, 1 - Math.max(0, s.stats.pings-pingPar)/(pingPar*1.6));
     var expoScore = Math.max(0, 1 - s.stats.expoTime/6000);
     var q = 0.45*timeScore + 0.35*pingScore + 0.20*expoScore;
@@ -901,7 +860,7 @@
     blip('lose');
     state.status='lose'; running=false;
     showOverlay('Consumed by the dark',
-      'Your Exposure meter filled — a hunter stayed on you too long. Break contact to bleed it down, or grab a Freeze / Cloak. Stay quiet and the Stalker loses your trail.',
+      'Your Exposure meter filled — an enemy stayed on you too long. Break contact to bleed it down, or grab a Freeze / Cloak. Stay silent and the Stalker loses your trail.',
       '↻ Try again', function(){ startLevel(state.levelIdx); });
   }
 
@@ -921,7 +880,7 @@
     hideOverlay();
     running = true; lastT = performance.now();
     state.stats.t0 = performance.now();
-    doPing(false); // free opening quiet ping
+    doPing(); // free opening ping
     requestAnimationFrame(loop);
   }
 
@@ -932,10 +891,8 @@
     if(s.moveCooldown>0) s.moveCooldown -= dt;
     if(s.cloakT>0) s.cloakT -= dt;
     if(s.stunT>0)  s.stunT  -= dt;
-    // battery regen
-    s.battery = Math.min(BATTERY_MAX, s.battery + REGEN*dt);
-    // Stalker trail decays if you stay quiet
-    if(s.lastLoud){ s.loudT += dt; if(s.loudT>LOUD_TRAIL_MS) s.lastLoud=null; }
+    // Stalker trail decays if you stay silent
+    if(s.trail){ s.trailT += dt; if(s.trailT>STALK_TRAIL_MS) s.trail=null; }
 
     var onYou=false;
     for(var i=0;i<s.enemies.length;i++){
@@ -953,15 +910,15 @@
             } else patrolStep(en);
           }
         }
-      } else { // STALKER: drifts to the last LOUD ping origin; else wanders
+      } else { // STALKER: drifts to the origin of your most recent ping; else wanders
         if(s.stunT<=0){
           en.moveT+=dt;
           if(en.moveT>=en.speed){ en.moveT=0;
-            var tgt = (s.cloakT<=0 && s.lastLoud) ? s.lastLoud : null;
+            var tgt = (s.cloakT<=0 && s.trail) ? s.trail : null;
             if(tgt){
               var st2=bfsStep(s.cells,s.cols,s.rows,en.x,en.y,tgt.x,tgt.y);
               if(st2){ en.x=st2[0]; en.y=st2[1]; }
-              if(en.x===tgt.x && en.y===tgt.y) s.lastLoud=null; // arrived -> trail cold
+              if(en.x===tgt.x && en.y===tgt.y) s.trail=null; // arrived -> trail cold
             } else patrolStep(en);
           }
         }
@@ -979,39 +936,28 @@
     var now=performance.now();
     s.pings = s.pings.filter(function(p){ return now - p.t0 < p.life; });
     if(s.cloakT<=0 && s.stunT<=0) s.effect='';
-
-    // wall memory: raise to current live reveal, then slowly fade toward dark
-    var reveal=s.reveal, cell=s.cell;
-    for(var y=0;y<s.rows;y++){
-      for(var x=0;x<s.cols;x++){
-        var ci=y*s.cols+x;
-        var b=wallBrightness(s, s.ox+x*cell+cell/2, s.oy+y*cell+cell/2, now);
-        var v=reveal[ci]-MEM_FADE*dt; if(b>v) v=b; if(v<0) v=0;
-        reveal[ci]=v;
-      }
-    }
   }
 
-  // ---------- reveal math (per-ping reach) ----------
+  // ---------- reveal math (v2 single-wave) ----------
   function wallBrightness(s, x, y, now){
-    var b=0, base=Math.max(W,H)*0.5;
+    var b=0, maxR=Math.max(W,H)*0.5;
     for(var i=0;i<s.pings.length;i++){
       var p=s.pings[i]; var age=(now-p.t0)/p.life; if(age>=1) continue;
-      var ringMax=(p.reach||1)*base, ring=age*ringMax, d=Math.hypot(x-p.x,y-p.y);
+      var ring=age*maxR, d=Math.hypot(x-p.x,y-p.y);
       if(d>ring+6) continue;
       var band=Math.max(0,1-(ring-d)/(s.cell*3.2));
-      b=Math.max(b, band*(1-age)*Math.max(0,1-d/(ringMax*0.85))*1.4);
+      b=Math.max(b, band*(1-age)*Math.max(0,1-d/(maxR*0.7))*1.4);
     }
     return Math.min(1,b);
   }
   function pointBrightness(s, x, y, now){
-    var b=0, base=Math.max(W,H)*0.5;
+    var b=0, maxR=Math.max(W,H)*0.5;
     for(var i=0;i<s.pings.length;i++){
       var p=s.pings[i]; var age=(now-p.t0)/p.life; if(age>=1) continue;
-      var ringMax=(p.reach||1)*base, ring=age*ringMax, d=Math.hypot(x-p.x,y-p.y);
+      var ring=age*maxR, d=Math.hypot(x-p.x,y-p.y);
       if(d>ring+6) continue;
       var band=Math.max(0,1-(ring-d)/(s.cell*2.4));
-      b=Math.max(b, band*(1-age)*Math.max(0,1-d/(ringMax*0.85))*1.6);
+      b=Math.max(b, band*(1-age)*Math.max(0,1-d/(maxR*0.7))*1.6);
     }
     return Math.min(1,b);
   }
@@ -1024,11 +970,11 @@
     var s=state, now=performance.now(), cell=s.cell;
     ctx.lineCap='round';
 
-    // maze walls — lit by wall MEMORY (fades over time), not just the live ping
+    // maze walls — lit live by the ping wave, then fade (v2)
     for(var y=0;y<s.rows;y++){
       for(var x=0;x<s.cols;x++){
         var i=y*s.cols+x, cxp=s.ox+x*cell, cyp=s.oy+y*cell;
-        var bright=s.reveal[i];
+        var bright=wallBrightness(s, cxp+cell/2, cyp+cell/2, now);
         if(bright<=0.02) continue;
         ctx.strokeStyle='rgba(63,224,208,'+(0.9*bright).toFixed(3)+')';
         ctx.shadowColor='rgba(74,168,255,'+(0.6*bright).toFixed(3)+')';
@@ -1052,22 +998,6 @@
       ctx.strokeStyle='#5cf2a8'; ctx.lineWidth=2.5;
       ctx.beginPath(); ctx.rect(ex-r,ey-r,r*2,r*2); ctx.stroke();
       ctx.fillStyle='rgba(92,242,168,.5)'; ctx.beginPath(); ctx.arc(ex,ey,r*0.5,0,Math.PI*2); ctx.fill();
-      ctx.restore();
-    }
-
-    // recharge pickups (when pinged) — cyan battery cell
-    for(var rc=0;rc<s.recharges.length;rc++){
-      var rp=s.recharges[rc]; if(rp.taken) continue;
-      var rb=pointBrightness(s, cx2px(s,rp.x), cy2px(s,rp.y), now); if(rb<=0.03) continue;
-      var rx=cx2px(s,rp.x), ry=cy2px(s,rp.y), rr2=cell*0.18;
-      ctx.save(); ctx.globalAlpha=Math.min(1,rb);
-      ctx.shadowColor='#5cf2a8'; ctx.shadowBlur=reduceMotion?4:14;
-      ctx.strokeStyle='#7cf6bf'; ctx.fillStyle='rgba(92,242,168,.18)'; ctx.lineWidth=2;
-      ctx.beginPath(); ctx.rect(rx-rr2,ry-rr2*0.7,rr2*2,rr2*1.4); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(rx+rr2,ry-rr2*0.3); ctx.lineTo(rx+rr2*1.4,ry-rr2*0.3);
-      ctx.lineTo(rx+rr2*1.4,ry+rr2*0.3); ctx.lineTo(rx+rr2,ry+rr2*0.3); ctx.stroke(); // terminal
-      ctx.beginPath(); ctx.moveTo(rx-rr2*0.15,ry-rr2*0.45); ctx.lineTo(rx-rr2*0.5,ry+rr2*0.1);
-      ctx.lineTo(rx+rr2*0.05,ry+rr2*0.1); ctx.lineTo(rx-rr2*0.25,ry+rr2*0.5); ctx.stroke(); // bolt
       ctx.restore();
     }
 
@@ -1114,24 +1044,23 @@
         var scol = frozen ? '#7fd0ff' : '#ffb454';
         ctx.shadowColor=scol; ctx.shadowBlur=reduceMotion?4:16; ctx.fillStyle=scol;
         ctx.beginPath(); ctx.arc(exx,eyy,er2*0.9,0,Math.PI*2); ctx.fill();
-        // listening arcs
-        ctx.globalAlpha=Math.min(1,enb)*0.75; ctx.strokeStyle=scol; ctx.lineWidth=1.5; ctx.fillStyle='transparent';
+        ctx.globalAlpha=Math.min(1,enb)*0.75; ctx.strokeStyle=scol; ctx.lineWidth=1.5;
         ctx.beginPath(); ctx.arc(exx,eyy,er2*1.5,-0.9,0.9); ctx.stroke();
         ctx.beginPath(); ctx.arc(exx,eyy,er2*2.0,-0.7,0.7); ctx.stroke();
-        if(!frozen && s.lastLoud && s.cloakT<=0){ // on a trail: brighter halo
+        if(!frozen && s.trail && s.cloakT<=0){ // on a trail: brighter halo
           ctx.globalAlpha=Math.min(1,enb)*0.5; ctx.beginPath(); ctx.arc(exx,eyy,er2*2.4,0,Math.PI*2); ctx.stroke();
         }
       }
       ctx.restore();
     }
 
-    // ping rings (bounded by each ping's reach)
+    // ping rings (v2 blue wave)
     for(var pR=0;pR<s.pings.length;pR++){
       var pg=s.pings[pR]; var age=(now-pg.t0)/pg.life; if(age>1) continue;
-      var r0=age*(pg.reach||1)*Math.max(W,H)*0.5, alpha=(1-age)*(pg.loud?0.6:0.45);
+      var r0=age*Math.max(W,H)*0.5, alpha=(1-age)*0.5;
       ctx.save();
-      ctx.strokeStyle=(pg.loud?'rgba(255,180,84,':'rgba(74,168,255,')+alpha.toFixed(3)+')';
-      ctx.shadowColor=(pg.loud?'rgba(255,180,84,':'rgba(63,224,208,')+alpha.toFixed(3)+')';
+      ctx.strokeStyle='rgba(74,168,255,'+alpha.toFixed(3)+')';
+      ctx.shadowColor='rgba(63,224,208,'+alpha.toFixed(3)+')';
       ctx.shadowBlur=reduceMotion?0:14; ctx.lineWidth=2;
       ctx.beginPath(); ctx.arc(pg.x,pg.y,r0,0,Math.PI*2); ctx.stroke();
       ctx.restore();
@@ -1179,22 +1108,6 @@
     var bl=Math.round(208-(208-70)*Math.min(1,f*1.2));
     if(f>0.001){ ctx.fillStyle='rgb('+r+','+g+','+bl+')'; roundRect(mx,my,Math.max(mh,mw*f),mh,6); ctx.fill(); }
     ctx.strokeStyle='rgba(255,255,255,0.14)'; ctx.lineWidth=1; roundRect(mx,my,mw,mh,6); ctx.stroke();
-    // BATTERY meter
-    var by=my+mh+16, bf=s.battery/BATTERY_MAX;
-    ctx.fillStyle='#8ba0b4'; ctx.textAlign='left'; ctx.fillText('BATTERY', mx, by-8);
-    ctx.fillStyle='rgba(255,255,255,0.07)'; roundRect(mx,by,mw,mh,6); ctx.fill();
-    var canQuiet = s.battery>=QUIET_COST;
-    ctx.fillStyle = canQuiet ? '#3fe0d0' : '#ff7a5a';
-    if(bf>0.001){ roundRect(mx,by,Math.max(mh,mw*bf),mh,6); ctx.fill(); }
-    // cost ticks
-    ctx.strokeStyle='rgba(255,255,255,0.20)'; ctx.lineWidth=1;
-    var qx=mx+mw*(QUIET_COST/BATTERY_MAX), lx=mx+mw*(LOUD_COST/BATTERY_MAX);
-    ctx.beginPath(); ctx.moveTo(qx,by); ctx.lineTo(qx,by+mh); ctx.moveTo(lx,by); ctx.lineTo(lx,by+mh); ctx.stroke();
-    ctx.strokeStyle='rgba(255,255,255,0.14)'; roundRect(mx,by,mw,mh,6); ctx.stroke();
-    // ping-mode legend
-    ctx.font='700 9px "Space Mono", monospace'; ctx.textAlign='left';
-    ctx.fillStyle=s.lastMode==='loud'?'#ffb454':'#8ba0b4';
-    ctx.fillText((s.lastMode==='loud'?'◉ LOUD':'· quiet')+'  (tap=quiet / L=loud)', mx, by+mh+9);
 
     // Active effects (top-right badges w/ countdown)
     var bx=W-14; ctx.textAlign='right';
@@ -1225,12 +1138,10 @@
     'ArrowLeft':'left','KeyA':'left','ArrowRight':'right','KeyD':'right' };
   document.addEventListener('keydown', function(ev){
     if(ev.code==='Space'){
-      var loud = ev.shiftKey; // Shift+Space = loud, Space = quiet
-      if(running || (state && overlay.classList.contains('hidden'))){ ev.preventDefault(); doPing(loud); }
+      if(running || (state && overlay.classList.contains('hidden'))){ ev.preventDefault(); doPing(); }
       else if(!overlay.classList.contains('hidden')){ ev.preventDefault(); startBtn.click(); }
       return;
     }
-    if(ev.code==='KeyL'){ if(running){ ev.preventDefault(); doPing(true); } return; }   // loud ping
     if(KEYS[ev.code]){ if(running){ ev.preventDefault(); tryMove(KEYS[ev.code]); } return; }
     if(ev.code==='KeyR'){ if(state){ ev.preventDefault(); startLevel(state.levelIdx); } }
   });
@@ -1251,65 +1162,39 @@
   var touch=document.getElementById('touch');
   touch.addEventListener('click', function(ev){
     var b=ev.target.closest('button'); if(!b) return;
-    if(b.hasAttribute('data-loud')){ doPing(true); return; }
-    if(b.hasAttribute('data-ping')){ doPing(false); return; }
+    if(b.hasAttribute('data-ping')){ doPing(); return; }
     var d=b.getAttribute('data-dir'); if(d) tryMove(d);
   });
   canvas.addEventListener('pointerdown', function(ev){
     ev.preventDefault();
-    if(running) doPing(false);
+    if(running) doPing();
     else if(!overlay.classList.contains('hidden')) startBtn.click();
   });
 
-  // ---------- solvability self-test (10 levels, incl. battery budget) ----------
-  // Simulates a budgeted solve: walk the BFS path, pinging quietly to see the
-  // next segment; battery regens per step and refills at Recharge pickups.
-  // Regen makes pinging sustainable (waiting costs time = fewer stars, never a
-  // hard block), so a connected maze is always solvable under the economy.
-  function simulateBudget(bl){
-    var path=bl.path; if(!path.length) return { ok:false, pings:0 };
-    var batt=BATTERY_MAX, pings=0, revealStep=2, stepTime=420, maxBatt=BATTERY_MAX;
-    var rc={}; for(var r=0;r<bl.recharges.length;r++) rc[bl.recharges[r].x+'_'+bl.recharges[r].y]=true;
-    for(var i=0;i<path.length;i++){
-      batt=Math.min(maxBatt, batt+REGEN*stepTime);
-      if(rc[path[i][0]+'_'+path[i][1]]) batt=Math.min(maxBatt, batt+RECHARGE);
-      if(i%revealStep===0){
-        if(batt<QUIET_COST){ batt+= (QUIET_COST-batt); } // wait for regen (time cost only)
-        batt-=QUIET_COST; pings++;
-      }
-    }
-    return { ok:true, pings:pings };
-  }
+  // ---------- solvability self-test (10 levels; unconstrained by battery) ----------
   (function selfTest(){
-    var res={ levels:LEVELS.length, allSolvable:true, budgetOK:true, detail:[] };
+    var res={ levels:LEVELS.length, allSolvable:true, detail:[] };
     for(var i=0;i<LEVELS.length;i++){
       var bl=buildLevel(i);
       var seen=reachable(bl.cells,bl.cols,bl.rows,0,0);
       var exitOK=!!seen[bl.exit[1]*bl.cols+bl.exit[0]];
-      var puOK=true, rcOK=true;
+      var puOK=true;
       for(var p=0;p<bl.powerups.length;p++){ if(!seen[bl.powerups[p].y*bl.cols+bl.powerups[p].x]) puOK=false; }
-      for(var c=0;c<bl.recharges.length;c++){ if(!seen[bl.recharges[c].y*bl.cols+bl.recharges[c].x]) rcOK=false; }
-      var bud=simulateBudget(bl);
-      var ok=exitOK&&puOK&&rcOK; if(!ok) res.allSolvable=false;
-      if(!bud.ok) res.budgetOK=false;
+      var ok=exitOK&&puOK; if(!ok) res.allSolvable=false;
       var st=0, ht=0; for(var q=0;q<bl.estart.length;q++){ if(bl.estart[q].type==='stalker') st++; else ht++; }
-      res.detail.push({ level:i+1, exitReachable:exitOK, powerupsReachable:puOK, rechargesReachable:rcOK,
-        hunters:ht, stalkers:st, powerups:bl.powerups.length, recharges:bl.recharges.length,
-        pathLen:bl.path.length?bl.path.length-1:0, budgetPings:bud.pings });
+      res.detail.push({ level:i+1, exitReachable:exitOK, powerupsReachable:puOK,
+        hunters:ht, stalkers:st, powerups:bl.powerups.length, pathLen:bl.path.length?bl.path.length-1:0 });
     }
     window.__ECHO_SELFTEST=res;
-    try{ console.log('[EchoMaze v3] self-test — all '+res.levels+' levels solvable: '+res.allSolvable+' (budgetOK: '+res.budgetOK+')'); }catch(e){}
+    try{ console.log('[EchoMaze v3.1] self-test — all '+res.levels+' levels solvable: '+res.allSolvable); }catch(e){}
   })();
 
-  // ---------- capture hook: deterministic money shots ----------
-  // freeze: Freeze escapes a Hunter.  loud: a LOUD ping draws the Stalker.
+  // ---------- capture hooks: deterministic money shots ----------
   window.__ECHO_DEMO=function(kind){
     var idx=4; var s=newState(idx);
     var path=bfsPath(s.cells,s.cols,s.rows,0,0,s.exit[0],s.exit[1]);
     if(path.length<7){ idx=5; s=newState(idx); path=bfsPath(s.cells,s.cols,s.rows,0,0,s.exit[0],s.exit[1]); }
-    s.recharges=[];
-    if(kind==='loud'){
-      // Stalker sits ahead on the path; a loud ping will pull it toward us
+    if(kind==='stalker'){
       var enCell=path[4];
       s.powerups=[]; s.enemies=[{ x:enCell[0], y:enCell[1], type:'stalker', moveT:0, speed:s.L.espeed+150, state:'patrol', lockT:0, lastDir:null }];
     } else {
@@ -1319,18 +1204,18 @@
     }
     s.demo=true; state=s; lvlLabel.textContent='DEMO'; hideOverlay();
     running=true; lastT=performance.now(); s.stats.t0=performance.now(); requestAnimationFrame(loop);
-    doPing(false);
+    doPing();
     var moves=[];
     for(var i=1;i<path.length && i<=6;i++){ var a=path[i-1], b=path[i];
       moves.push(b[0]>a[0]?'right':b[0]<a[0]?'left':b[1]>a[1]?'down':'up'); }
     return { moves:moves, level:idx+1, kind:kind||'freeze' };
   };
-  window.__ECHO_PING=function(loud){ doPing(!!loud); };
+  window.__ECHO_PING=function(){ doPing(); };
   window.__ECHO_MOVE=function(d){ tryMove(d); };
   window.__ECHO_START=function(i){ startLevel(i|0); };
   window.__ECHO_STATE=function(){ if(!state) return null; return {
-    level:state.levelIdx+1, px:state.px, py:state.py, battery:Math.round(state.battery),
-    lastLoud:state.lastLoud, lastMode:state.lastMode, stunT:Math.round(state.stunT), cloakT:Math.round(state.cloakT),
+    level:state.levelIdx+1, px:state.px, py:state.py,
+    trail:state.trail, stunT:Math.round(state.stunT), cloakT:Math.round(state.cloakT),
     exposure:Math.round(state.exposure), pings:state.stats.pings, status:state.status,
     enemies:state.enemies.map(function(e){ return {x:e.x,y:e.y,type:e.type,state:e.state}; }) }; };
 

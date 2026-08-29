@@ -13,40 +13,32 @@ request is Google Fonts for type; remove the `<link>` tags in `<head>` to go 100
 offline and it falls back to system fonts.
 
 ## The prototype (in the "Play Now" section)
-- **Quiet ping** — `Space`, click/tap the canvas, or `· QUIET PING` — short radius, cheap,
-  and **silent** (doesn't alert anything).
-- **Loud ping** — `L` or `Shift`+`Space`, or the `◉ LOUD` button — wide radius, costs more,
-  and **alerts nearby Hunters + draws the Stalker to the ping origin**. Risk/reward.
-- **Ping battery** — pings draw from a battery gauge (top-left HUD) that recharges over time;
-  grab **Recharge** cells (green, shown when pinged) to top up. Revealed walls slowly
-  **memory-fade** back to dark, so you keep pinging.
+- **Ping** — `Space`, click/tap the canvas, or the on-screen `◉ PING` button. One sonar
+  wave lights nearby walls, the exit, enemies, and power-ups, then fades. Unlimited pings.
 - **Move** — arrow keys or `WASD`, or the on-screen D-pad.
 - **Restart** — `R` or the ↻ button. **Sound** — toggle in the game top bar.
 - **Win** — reach the green exit through all **10 levels** (difficulty ramps: bigger,
-  denser mazes, more + faster hunters, scarcer power-ups).
-- **Lose** — the **Exposure** meter (top-left HUD) fills while a hunter is on you and
+  denser mazes, more + faster enemies).
+- **Lose** — the **Exposure** meter (top-left HUD) fills while an enemy is on you and
   bleeds back down when you break away; it filling completely = *consumed*. Getting
   touched is **not** instant death — enemies are escapable.
-- **Hunters** (red) are only visible during a ping. They **patrol** until a **loud** ping (or
-  bumping into you) locks them, then **pursue** by sound (BFS), and **lose the lock** if you
-  break contact, cloak, or stay dark. A lock-on aura marks an active hunter. **Quiet pings
-  don't wake them.**
-- **Stalker** (amber, level 5+) — a blind Listener that **drifts toward your most recent
-  *loud* ping**. Stay on quiet pings and it loses your trail; Cloak drops the trail; Freeze
-  stops it. Mixes with Hunters on later levels.
+- **Hunters** (red) are only visible during a ping. They **patrol** until a ping (or bumping
+  into you) locks them, then **pursue** by sound (BFS), and **lose the lock** if you break
+  contact, cloak, or stay dark. A lock-on aura marks an active hunter.
+- **Stalker** (amber, level 5+) — a blind Listener that **drifts toward the origin of your
+  most recent ping** (every ping is audible). Stay silent and its trail goes cold; Cloak
+  drops the trail; Freeze stops it. Mixes with Hunters on later levels.
 - **Power-ups** (visible when pinged, picked up on touch, with HUD countdowns):
   - **❄ Freeze** (icy diamond) — freezes all enemies so you can slip past.
   - **◐ Cloak** (violet ring) — enemies can't detect you and drop any lock/trail.
-  - **⚡ Recharge** (green cell) — refills part of the ping battery.
 - **Score + 3 stars** per level from time, pings used (rewards efficient pinging), and
   exposure taken — shown on the level-complete screen. **Best score/stars persist per level
   in `localStorage`** (`echomaze_v3_best`; reads/writes wrapped in try/catch) and show on the
   level banner.
-- Every level is **guaranteed solvable, including under the battery limit + memory-fade**:
-  perfect mazes with connectivity-preserving braiding; a built-in self-test asserts the exit,
-  every power-up, and every recharge are reachable and that a budgeted ping-solve completes on
-  all 10 levels (`window.__ECHO_SELFTEST` — `allSolvable` + `budgetOK`).
-- WebAudio "blip" per ping (distinct loud/quiet/near-enemy/pickup). Respects
+- Every level is **guaranteed solvable**: perfect mazes with connectivity-preserving braiding;
+  a built-in self-test asserts the exit and every power-up are reachable on all 10 levels
+  (`window.__ECHO_SELFTEST` — `allSolvable`).
+- WebAudio "blip" per ping (distinct when an enemy is near / on pickup). Respects
   `prefers-reduced-motion`.
 
 ## Embedded real assets (`assets/`)
